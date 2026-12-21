@@ -3,10 +3,11 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#2A9D8F">
-<title>Mid Scan – Scan before swallow</title>
-<link rel="icon" type="image/jpeg" href="image_62b8922b.jpg">
+<meta name="theme-color" content="#0F766E">
+<title>Med Scan – Scan before swallow</title>
+<link rel="icon" type="image/png" href="new_logo.png">
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css">
 <script src="https://cdn.tailwindcss.com/3.4.17"></script>
 <script>
 tailwind.config = {
@@ -14,16 +15,16 @@ tailwind.config = {
     extend: {
       colors: {
         sky: {
-          50: '#F0F9F8',
-          100: '#DDF1EE',
-          200: '#BFE3DE',
-          300: '#8FCFC7',
-          400: '#5CB8AE',
-          500: '#3AA89B',
-          600: '#2A9D8F',
-          700: '#217D72',
-          800: '#1B645B',
-          900: '#174F49'
+          50: '#F0FDFA',
+          100: '#CCFBF1',
+          200: '#99F6E4',
+          300: '#5EEAD4',
+          400: '#2DD4BF',
+          500: '#14B8A6',
+          600: '#0F766E',
+          700: '#0F5F59',
+          800: '#134E4A',
+          900: '#123F3C'
         }
       }
     }
@@ -31,12 +32,13 @@ tailwind.config = {
 }
 </script>
 <script src="https://cdn.jsdelivr.net/npm/lucide@0.263.1/dist/umd/lucide.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js"></script>
 <style>
 :root { color-scheme: light; }
 html, body { height: 100%; margin: 0; }
 body {
   font-family: 'Cairo', system-ui, sans-serif;
-  background: linear-gradient(160deg, #E2EFFD 0%, #EDF6FF 50%, #E3F6F0 100%);
+  background: linear-gradient(160deg, #F1F5F9 0%, #F8FAFC 52%, #E8F5F3 100%);
   color: #0c2a40;
   -webkit-tap-highlight-color: transparent;
 }
@@ -46,7 +48,7 @@ body {
   max-width: 28rem;
   height: 100dvh;
   margin: 0 auto;
-  background: linear-gradient(to bottom, #EDF6FF, #F5FAFF, #EBF9F5);
+  background: linear-gradient(to bottom, #F8FAFC, #F7FAFC, #EEF7F5);
   overflow: hidden;
   transition: background .35s, color .3s, border-color .3s;
 }
@@ -89,7 +91,7 @@ body {
   line-height: 1;
   letter-spacing: -1px;
   direction: ltr;
-  color: #2A9D8F;
+  color: #0F766E;
 }
 .glass {
   background: rgba(255, 255, 255, .86);
@@ -102,7 +104,7 @@ body {
   width: 132px;
   height: 132px;
   border-radius: 50%;
-  background: linear-gradient(150deg, #4FB8AB, #2A9D8F);
+  background: linear-gradient(150deg, #14B8A6, #0F766E);
   color: #fff;
   box-shadow: 0 0 0 10px rgba(42, 157, 143, .11), 0 14px 30px -8px rgba(42, 157, 143, .55);
   transition: transform .18s ease, box-shadow .2s ease;
@@ -262,7 +264,7 @@ body {
   position: absolute;
   inset: 0;
   z-index: 60;
-  background: linear-gradient(to bottom, #EDF6FF, #F5FAFF, #EBF9F5);
+  background: linear-gradient(to bottom, #F8FAFC, #F7FAFC, #EEF7F5);
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -318,6 +320,17 @@ body {
   opacity: 0;
 }
 #splash.run .tag { animation: spfade .85s .85s ease-out forwards; }
+#languagePicker { position:fixed; inset:0; z-index:120; display:none; align-items:center; justify-content:center; padding:20px; background:rgba(8,18,37,.78); backdrop-filter:blur(8px); }
+#languagePicker.open { display:flex; }
+.language-card { width:min(100%,440px); max-height:85vh; overflow:auto; border-radius:24px; padding:22px; background:#fff; color:#18334b; box-shadow:0 24px 70px #0005; }
+.dark .language-card { background:#17263c; color:#eef6ff; }
+.language-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:9px; margin-top:16px; }
+.language-choice { padding:12px 10px; border:1px solid #d9e7e8; border-radius:13px; background:#f7fbfb; color:inherit; font-weight:700; text-align:start; }
+.dark .language-choice { background:#21344d; border-color:#334b67; }
+.language-choice:active { transform:scale(.98); }
+.place-map { height:320px; width:100%; border-radius:20px; overflow:hidden; z-index:1; background:#e8f2f2; }
+.dark .place-map { background:#203149; }
+.place-map-fallback { min-height:110px; }
 @keyframes spfade { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
 
 #loading {
@@ -341,13 +354,13 @@ body {
   height: 54px;
   border-radius: 50%;
   border: 4px solid #DDF1EE;
-  border-top-color: #2A9D8F;
+  border-top-color: #0F766E;
   animation: spin .85s linear infinite;
 }
 @keyframes spin { to { transform: rotate(360deg); } }
 
 button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible {
-  outline: 3px solid #2A9D8F;
+  outline: 3px solid #0F766E;
   outline-offset: 2px;
 }
 
@@ -370,8 +383,8 @@ button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-
 #app.dark .safety-notice { background: rgba(30, 41, 59, .94) !important; border-color: #334155 !important; color: #F1F5F9 !important; }
 
 /* Dark mode */
-body:has(#app.dark) { background: linear-gradient(160deg, #060B19 0%, #0B132B 55%, #111D3B 100%); }
-#app.dark { background: linear-gradient(to bottom, #0B132B, #111D3B); color: #E2E8F0; border-color: #1E293B; }
+body:has(#app.dark) { background: linear-gradient(160deg, #111827 0%, #17212D 55%, #1D2A35 100%); }
+#app.dark { background: linear-gradient(to bottom, #17212D, #1D2A35); color: #E5EDF2; border-color: #34424D; }
 .dark .bg-white, .dark .glass { background: rgba(30, 41, 59, .86) !important; }
 .dark #sheet { background: rgba(17, 29, 59, .95) !important; }
 .dark .bg-sky-50 { background: #1b2a42 !important; }
@@ -388,24 +401,24 @@ body:has(#app.dark) { background: linear-gradient(160deg, #060B19 0%, #0B132B 55
 .dark .bg-indigo-100 { background: #292f5c !important; }
 .dark .border-slate-100, .dark .border-slate-200, .dark .border-sky-100, .dark .border-sky-200, .dark .border-indigo-100, .dark .border-indigo-200, .dark .glass { border-color: #334155 !important; }
 .dark .text-slate-600, .dark .text-slate-500, .dark .text-slate-400 { color: #94A3B8 !important; }
-.dark .text-sky-900, .dark .text-sky-800 { color: #BAE6FD !important; }
-.dark .text-sky-700, .dark .text-sky-600, .dark .text-teal-700 { color: #7DD3FC !important; }
+.dark .text-sky-900, .dark .text-sky-800 { color: #D5E8E8 !important; }
+.dark .text-sky-700, .dark .text-sky-600, .dark .text-teal-700 { color: #7BC8BF !important; }
 .dark .text-indigo-800, .dark .text-indigo-700 { color: #A5B4FC !important; }
 .dark .text-emerald-700, .dark .text-emerald-600 { color: #6ee7b7 !important; }
 .dark .text-red-700, .dark .text-red-600 { color: #fca5a5 !important; }
 .dark .text-amber-700, .dark .text-amber-800, .dark .text-amber-600 { color: #fcd34d !important; }
-.dark #nav { background: rgba(17, 29, 59, .82); border-color: rgba(51, 65, 85, .85); box-shadow: 0 14px 36px -10px rgba(0, 0, 0, .55); }
+.dark #nav { background: rgba(23, 33, 45, .94); border-color: rgba(70, 88, 100, .8); box-shadow: 0 14px 36px -10px rgba(0, 0, 0, .38); }
 .dark .tab { color: #94A3B8; }
-.dark .tab.on { color: #7DD3FC; background: rgba(30, 58, 95, .95); box-shadow: inset 0 0 0 1px rgba(56, 189, 248, .28); }
-.dark #splash, .dark #loading { background: linear-gradient(to bottom, #0B132B, #111D3B); }
-.dark .sp-scan-box { background: rgba(30, 41, 59, .65); border-color: rgba(56, 189, 248, .25); }
-.dark .brand { color: #38BDF8; }
-.dark #splash .tag { color: #7DD3FC; }
+.dark .tab.on { color: #9AD8D1; background: rgba(42, 83, 87, .62); box-shadow: inset 0 0 0 1px rgba(123, 200, 191, .22); }
+.dark #splash, .dark #loading { background: linear-gradient(to bottom, #17212D, #1D2A35); }
+.dark .sp-scan-box { background: rgba(38, 54, 66, .78); border-color: rgba(123, 200, 191, .24); }
+.dark .brand { color: #8BD0C8; }
+.dark #splash .tag { color: #A8DAD5; }
 .dark input, .dark select, .dark textarea { background: #1E293B; color: #E2E8F0; border-color: #334155; }
-.dark .bg-sky-600 { background: #0284C7 !important; color: #fff; }
+.dark .bg-sky-600 { background: #258A83 !important; color: #fff; }
 .dark .scanbtn {
-  background: linear-gradient(150deg, #38BDF8, #0284C7);
-  box-shadow: 0 0 0 10px rgba(56, 189, 248, .12), 0 14px 30px -8px rgba(2, 132, 199, .6);
+  background: linear-gradient(150deg, #54B8AE, #258A83);
+  box-shadow: 0 0 0 10px rgba(84, 184, 174, .10), 0 14px 30px -8px rgba(37, 138, 131, .42);
 }
 .theme-sw {
   position: relative;
@@ -448,20 +461,37 @@ body:has(#app.dark) { background: linear-gradient(160deg, #060B19 0%, #0B132B 55
   * { animation: none !important; transition: none !important; }
   .sp-logo-wrap, #splash .tag, .stagger-item { opacity: 1 !important; transform: none !important; }
 }
+@media print {
+  html, body { height: auto !important; margin: 0 !important; background: #fff !important; }
+  #app { width: 100% !important; max-width: none !important; height: auto !important; min-height: 0 !important; margin: 0 !important; padding: 0 !important; overflow: visible !important; box-shadow: none !important; background: #fff !important; }
+  #nav, #toast, #splash, #loading, #sheetbg, #sheet, .report-actions { display: none !important; }
+  .screen { position: static !important; inset: auto !important; display: none !important; overflow: visible !important; padding: 0 !important; animation: none !important; }
+  #doctor-report { display: block !important; min-height: 0 !important; }
+  .doctor-report-paper { padding: 0 !important; border: 0 !important; box-shadow: none !important; background: #fff !important; }
+  .report-print-card { break-inside: avoid; page-break-inside: avoid; }
+}
 </style>
 </head>
 <body>
 <div id="app">
   <div id="toast" role="status" aria-live="polite"></div>
+  <div id="languagePicker" role="dialog" aria-modal="true" aria-labelledby="languageTitle">
+    <div class="language-card">
+      <h2 id="languageTitle" style="font-size:22px;font-weight:800">اختار لغة التطبيق</h2>
+      <p id="languageHint" style="font-size:13px;margin-top:5px;color:#718096">اختار اللغة اللي تريحك. تقدر تغيرها بعدين.</p>
+      <div id="languageChoices" class="language-grid"></div>
+      <p id="languageNote" style="font-size:11px;margin-top:14px;color:#718096">معلومات الدواء ونتائج التحليل قد تظهر باللغة العربية حسب مصدرها.</p>
+    </div>
+  </div>
 
   <!-- SPLASH SCREEN (3.2 seconds / 3200ms) -->
   <div id="splash" class="run">
     <div class="sp-logo-wrap flex flex-col items-center gap-3">
       <div class="sp-scan-box rounded-full shadow-md">
-        <img src="image_62b8922b.jpg" onerror="this.onerror=null;this.src='logo.jpg'" alt="شعار Mid Scan" class="w-28 h-28 rounded-full shadow-md object-cover bg-white">
+        <img src="new_logo.png" alt="شعار Med Scan" class="w-28 h-28 rounded-full shadow-md object-cover bg-white">
         <span class="sp-line"></span>
       </div>
-      <div class="brand">Mid Scan</div>
+      <div class="brand">Med Scan</div>
     </div>
     <div class="tag">Scan before swallow</div>
   </div>
@@ -474,19 +504,23 @@ body:has(#app.dark) { background: linear-gradient(160deg, #060B19 0%, #0B132B 55
           <i data-lucide="user-circle-2" class="w-4 h-4 text-sky-600"></i>
           <span id="authLabel">تسجيل الدخول</span>
         </button>
-        <button class="btn-press active:scale-95 text-xs font-bold bg-white border border-slate-200 rounded-full p-2 shadow-sm text-teal-700" onclick="playSplash()" aria-label="إعادة عرض البداية" title="إعادة عرض البداية">
-          <i data-lucide="rotate-ccw" class="w-4 h-4"></i>
+        <button class="btn-press active:scale-95 text-[10px] font-bold bg-white border border-slate-200 rounded-full px-2.5 py-2 shadow-sm text-teal-700 flex items-center gap-1.5 whitespace-nowrap" onclick="playSplash()" aria-label="إعادة عرض البداية" title="إعادة عرض البداية">
+          <i data-lucide="rotate-ccw" class="w-4 h-4"></i><span>المقدمة</span>
+        </button>
+        <button class="btn-press text-[10px] font-bold bg-white border border-slate-200 rounded-full px-2.5 py-2 shadow-sm text-sky-700" onclick="openLanguagePicker()" aria-label="Language">🌐 Language</button>
+      </div>
+      <div class="flex items-center gap-2 text-[10px] font-bold text-slate-500">
+        <span>الوضع الليلي</span>
+        <button id="themeBtn" onclick="toggleTheme()" role="switch" aria-checked="false" aria-label="الوضع الليلي" title="تبديل الوضع الليلي" class="theme-sw btn-press w-14 h-8 rounded-full">
+          <span class="knob transition-transform duration-300">
+            <span class="k mo"><i data-lucide="moon" class="w-4 h-4"></i></span>
+            <span class="k su"><i data-lucide="sun" class="w-4 h-4"></i></span>
+          </span>
         </button>
       </div>
-      <button id="themeBtn" onclick="toggleTheme()" role="switch" aria-checked="false" aria-label="الوضع الليلي" class="theme-sw btn-press w-14 h-8 rounded-full">
-        <span class="knob transition-transform duration-300">
-          <span class="k mo"><i data-lucide="moon" class="w-4 h-4"></i></span>
-          <span class="k su"><i data-lucide="sun" class="w-4 h-4"></i></span>
-        </span>
-      </button>
     </div>
 
-    <!-- Home Brand: Keep Capsule Icon next to Mid Scan -->
+    <!-- Home Brand: Keep Capsule Icon next to Med Scan -->
     <div class="flex flex-col items-center text-center pt-4">
       <div class="inline-flex items-center gap-2.5">
         <div class="flex items-center justify-center" style="width:46px;height:46px">
@@ -502,7 +536,7 @@ body:has(#app.dark) { background: linear-gradient(160deg, #060B19 0%, #0B132B 55
             </g>
           </svg>
         </div>
-        <div class="brand">Mid Scan</div>
+        <div class="brand">Med Scan</div>
       </div>
       <span id="dbCountBadge" class="mt-2 inline-flex items-center gap-1.5 text-[11px] font-bold bg-sky-50 text-sky-700 border border-sky-200 px-3 py-1 rounded-full">
         <i data-lucide="database" class="w-3.5 h-3.5"></i>
@@ -531,15 +565,16 @@ body:has(#app.dark) { background: linear-gradient(160deg, #060B19 0%, #0B132B 55
     <!-- Search 27,000+ Egyptian Medicines -->
     <div class="mt-4 relative">
       <i data-lucide="search" class="w-5 h-5 text-slate-400 absolute top-1/2 -translate-y-1/2 right-4"></i>
-      <input id="searchInput" type="search" oninput="onSearch(this.value)" placeholder="ابحث في 27,000+ دواء مصري بالاسم أو الباركود..." class="w-full bg-white rounded-2xl border border-slate-200 py-3.5 pr-12 pl-4 text-sm shadow-sm focus:outline-none focus:border-teal-500">
+      <input id="searchInput" type="search" oninput="onSearch(this.value)" placeholder="ابحث في 27,000+ دواء مصري بالاسم أو الباركود..." class="w-full bg-white rounded-2xl border border-slate-200 py-3.5 pr-12 pl-24 text-sm shadow-sm focus:outline-none focus:border-teal-500">
+      <button id="medicineVoiceBtn" type="button" onclick="startMedicineVoiceSearch()" class="btn-press absolute left-2 top-1/2 -translate-y-1/2 h-10 min-w-[76px] px-2 rounded-xl bg-sky-50 text-sky-700 border border-sky-100 flex items-center justify-center gap-1.5 text-xs font-bold" aria-label="البحث الصوتي عن دواء" title="البحث بالصوت"><i data-lucide="mic" class="w-4 h-4"></i><span id="medicineVoiceBtnText">تسجيل</span></button>
     </div>
     <div id="searchRes" class="mt-3"></div>
 
     <!-- New Medical Features: Prescription Reading & Lab/X-Ray -->
     <div class="mt-4 grid grid-cols-1 gap-3">
-      <button onclick="show('prescription')" class="btn-press active:scale-95 w-full rounded-2xl p-4 bg-gradient-to-l from-teal-600 to-emerald-500 text-white shadow-md flex items-center gap-3 text-right">
+      <button onclick="show('prescription')" class="btn-press active:scale-95 w-full rounded-2xl p-4 bg-gradient-to-l from-sky-700 to-sky-500 text-white shadow-md flex items-center gap-3 text-right">
         <span class="w-11 h-11 rounded-2xl bg-white/20 flex items-center justify-center shrink-0">
-          <i data-lucide="file-text" class="w-6 h-6"></i>
+          <svg viewBox="0 0 32 32" class="w-8 h-8" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3.5h11l6 6V27a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2V5.5a2 2 0 0 1 2-2z"/><path d="M19 4v6h6M10 15h12M10 19h7M10 23h5"/><path d="M22.5 16.5v5M20 19h5" stroke="#8ff2d1" stroke-width="2.2"/></svg>
         </span>
         <span class="flex-1 min-w-0">
           <b class="block text-sm font-extrabold">تصوير وقراءة الروشتة الطبية</b>
@@ -548,12 +583,13 @@ body:has(#app.dark) { background: linear-gradient(160deg, #060B19 0%, #0B132B 55
         <i data-lucide="chevron-left" class="w-5 h-5 shrink-0 opacity-80"></i>
       </button>
 
-      <button onclick="show('medical-scan')" class="btn-press active:scale-95 w-full rounded-2xl p-4 bg-white border border-indigo-200 shadow-sm flex items-center gap-3 text-right">
-        <span class="w-11 h-11 rounded-2xl bg-indigo-100 text-indigo-700 flex items-center justify-center shrink-0">
-          <i data-lucide="microscope" class="w-6 h-6"></i>
+      <button onclick="show('medical-scan')" class="btn-press active:scale-95 w-full rounded-2xl p-4 bg-white border border-sky-200 shadow-sm flex items-center gap-3 text-right">
+        <span class="w-11 h-11 rounded-2xl bg-sky-100 text-sky-700 flex items-center justify-center gap-0.5 shrink-0" aria-label="تحاليل وأشعة">
+          <svg viewBox="0 0 24 24" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3h6M10 3v6l-4.7 8.2A2.5 2.5 0 0 0 7.5 21h9a2.5 2.5 0 0 0 2.2-3.8L14 9V3M7.8 15h8.4"/><path d="M8.7 12h6.6"/></svg>
+          <svg viewBox="0 0 24 24" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M12 5v14M7 8c2.5 0 2.5 3 5 3s2.5-3 5-3M7 16c2.5 0 2.5-3 5-3s2.5 3 5 3"/></svg>
         </span>
         <span class="flex-1 min-w-0">
-          <b class="block text-sm font-extrabold text-indigo-800">فحص التحاليل والأشعة (X-Ray)</b>
+          <b class="block text-sm font-extrabold text-sky-800">فحص التحاليل والأشعة (X-Ray)</b>
           <span class="text-[11px] text-slate-500 block">قراءة تقارير المعامل وأشعة العظام والبحث عن أقرب معمل</span>
         </span>
         <i data-lucide="chevron-left" class="w-5 h-5 shrink-0 text-slate-400"></i>
@@ -570,12 +606,12 @@ body:has(#app.dark) { background: linear-gradient(160deg, #060B19 0%, #0B132B 55
   <!-- REAL CAMERA & BARCODE SCANNER (#screen-scanner) -->
   <section id="screen-scanner" class="screen" style="background:#06202f;color:#fff;padding-bottom:calc(28px + env(safe-area-inset-bottom))">
     <div class="flex items-center justify-between">
-      <button class="btn-press active:scale-95 w-10 h-10 rounded-full bg-white/10 flex items-center justify-center" onclick="closeScanner()" aria-label="رجوع">
-        <i data-lucide="arrow-right"></i>
+      <button class="btn-press active:scale-95 h-10 min-w-[72px] px-2.5 rounded-full bg-white/10 flex items-center justify-center gap-1.5 text-[10px] font-bold text-white whitespace-nowrap" onclick="closeScanner()" aria-label="رجوع" title="رجوع">
+        <i data-lucide="arrow-right" class="w-4 h-4 shrink-0"></i><span>رجوع</span>
       </button>
       <span id="scanTitle" class="font-bold">الكاميرا الذكية</span>
-      <button class="btn-press active:scale-95 w-10 h-10 rounded-full bg-white/10 flex items-center justify-center" onclick="toggleCameraFacing()" aria-label="تبديل الكاميرا">
-        <i data-lucide="refresh-cw" class="w-4 h-4"></i>
+      <button class="btn-press active:scale-95 h-10 min-w-[118px] px-2.5 rounded-full bg-white/10 flex items-center justify-center gap-1.5 text-[10px] font-bold text-white whitespace-nowrap" onclick="toggleCameraFacing()" aria-label="تبديل الكاميرا" title="تبديل الكاميرا">
+        <i data-lucide="refresh-cw" class="w-4 h-4 shrink-0"></i><span>تبديل الكاميرا</span>
       </button>
     </div>
 
@@ -619,7 +655,7 @@ body:has(#app.dark) { background: linear-gradient(160deg, #060B19 0%, #0B132B 55
     <p class="text-center text-sky-100 mt-4 text-xs leading-5" id="scanHint">وجّه الكاميرا الخلفية داخل الأسهم الزرقاء</p>
 
     <div class="mt-4 grid grid-cols-1 gap-2.5">
-      <button id="captureBtn" class="btn-press active:scale-95 bg-emerald-500 hover:bg-emerald-400 text-white font-extrabold rounded-2xl py-4 flex items-center justify-center gap-2 shadow-lg text-sm" onclick="captureAndAnalyze()">
+      <button id="captureBtn" class="btn-press active:scale-95 bg-sky-600 hover:bg-sky-700 text-white font-extrabold rounded-2xl py-4 flex items-center justify-center gap-2 shadow-lg text-sm" onclick="captureAndAnalyze()">
         <i data-lucide="camera" class="w-5 h-5"></i>
         <span id="captureBtnText">التقاط صورة وتحليلها بالذكاء الاصطناعي</span>
       </button>
@@ -637,8 +673,8 @@ body:has(#app.dark) { background: linear-gradient(160deg, #060B19 0%, #0B132B 55
   <!-- PRESCRIPTION READER -->
   <section id="prescription" class="screen">
     <div class="flex items-center justify-between mb-3">
-      <button class="btn-press active:scale-95 w-10 h-10 rounded-full bg-white shadow flex items-center justify-center" onclick="show('home')" aria-label="رجوع">
-        <i data-lucide="arrow-right"></i>
+      <button class="btn-press active:scale-95 h-10 min-w-[72px] px-2.5 rounded-full bg-white shadow flex items-center justify-center gap-1.5 text-[10px] font-bold text-slate-700 whitespace-nowrap" onclick="show('home')" aria-label="رجوع" title="رجوع">
+        <i data-lucide="arrow-right" class="w-4 h-4"></i><span>رجوع</span>
       </button>
       <h2 class="text-lg font-extrabold">قراءة الروشتة الطبية</h2>
       <span class="w-10"></span>
@@ -662,8 +698,8 @@ body:has(#app.dark) { background: linear-gradient(160deg, #060B19 0%, #0B132B 55
   <!-- LAB TESTS & BONE X-RAY -->
   <section id="medical-scan" class="screen">
     <div class="flex items-center justify-between mb-3">
-      <button class="btn-press active:scale-95 w-10 h-10 rounded-full bg-white shadow flex items-center justify-center" onclick="show('home')" aria-label="رجوع">
-        <i data-lucide="arrow-right"></i>
+      <button class="btn-press active:scale-95 h-10 min-w-[72px] px-2.5 rounded-full bg-white shadow flex items-center justify-center gap-1.5 text-[10px] font-bold text-slate-700 whitespace-nowrap" onclick="show('home')" aria-label="رجوع" title="رجوع">
+        <i data-lucide="arrow-right" class="w-4 h-4"></i><span>رجوع</span>
       </button>
       <h2 class="text-lg font-extrabold">فحص التحاليل والأشعة</h2>
       <span class="w-10"></span>
@@ -675,20 +711,26 @@ body:has(#app.dark) { background: linear-gradient(160deg, #060B19 0%, #0B132B 55
     </div>
 
     <div class="glass rounded-3xl p-4 space-y-3">
-      <label class="text-xs font-bold block text-slate-600">اختر نوع الفحص</label>
-      <div class="grid grid-cols-3 gap-2 text-xs font-bold">
-        <button id="medTypeAuto" onclick="setMedicalScanType('auto')" class="btn-press py-2.5 rounded-xl bg-sky-600 text-white">تلقائي</button>
-        <button id="medTypeLab" onclick="setMedicalScanType('lab')" class="btn-press py-2.5 rounded-xl bg-slate-100 text-slate-600">تحاليل معملية</button>
-        <button id="medTypeXray" onclick="setMedicalScanType('xray')" class="btn-press py-2.5 rounded-xl bg-slate-100 text-slate-600">أشعة عظام X-Ray</button>
+      <label class="text-xs font-bold block text-slate-600">اختار صورة التحاليل أو الأشعة</label>
+      <div class="grid grid-cols-2 gap-2.5 text-xs font-bold">
+        <button id="medTypeLab" onclick="setMedicalScanType('lab')" class="medical-type-card btn-press rounded-2xl border border-slate-200 bg-white p-3 text-slate-700 flex flex-col items-center gap-2 text-center">
+          <span class="w-12 h-12 rounded-2xl bg-teal-50 text-teal-700 flex items-center justify-center"><svg viewBox="0 0 24 24" class="w-8 h-8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3h6M10 3v6l-4.7 8.2A2.5 2.5 0 0 0 7.5 21h9a2.5 2.5 0 0 0 2.2-3.8L14 9V3M7.8 15h8.4"/><path d="M8.7 12h6.6"/></svg></span>
+          <span><b class="block">تحاليل معملية</b><small class="mt-1 block font-normal text-slate-500">صورة تقرير التحليل</small></span>
+        </button>
+        <button id="medTypeXray" onclick="setMedicalScanType('xray')" class="medical-type-card btn-press rounded-2xl border border-slate-200 bg-white p-3 text-slate-700 flex flex-col items-center gap-2 text-center">
+          <span class="w-12 h-12 rounded-2xl bg-indigo-50 text-indigo-700 flex items-center justify-center"><svg viewBox="0 0 24 24" class="w-8 h-8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M12 5v14M7 8c2.5 0 2.5 3 5 3s2.5-3 5-3M7 16c2.5 0 2.5-3 5-3s2.5 3 5 3"/></svg></span>
+          <span><b class="block">أشعة X-Ray</b><small class="mt-1 block font-normal text-slate-500">صورة الأشعة</small></span>
+        </button>
       </div>
+      <button id="medTypeAuto" onclick="setMedicalScanType('auto')" class="btn-press w-full rounded-xl bg-sky-50 border border-sky-100 text-sky-800 py-2.5 text-xs font-bold flex items-center justify-center gap-2"><svg viewBox="0 0 24 24" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5M8 10h5M10.5 7.5v5"/></svg>خلّي التطبيق يحدد النوع تلقائيًا</button>
 
       <input id="medNotesInput" type="text" placeholder="ملاحظة أو شكوى اختيارية (مثلاً: ألم في الركبة بعد سقوط)" class="w-full rounded-2xl border border-slate-200 px-3.5 py-2.5 text-xs">
 
       <div class="grid grid-cols-2 gap-2.5">
-        <button onclick="openScanner('medical')" class="btn-press active:scale-95 bg-indigo-600 text-white font-extrabold rounded-2xl py-3.5 px-3 flex items-center justify-center gap-2 text-xs shadow">
-          <i data-lucide="camera" class="w-4 h-4"></i>تصوير بالكاميرا
+        <button onclick="openScanner('medical')" class="btn-press active:scale-95 bg-sky-600 text-white font-extrabold rounded-2xl py-3.5 px-3 flex items-center justify-center gap-2 text-xs shadow">
+          <i data-lucide="camera" class="w-4 h-4"></i>صوّر التحاليل أو الأشعة
         </button>
-        <button onclick="triggerFileUpload('medical')" class="btn-press active:scale-95 bg-indigo-50 text-indigo-800 border border-indigo-200 font-extrabold rounded-2xl py-3.5 px-3 flex items-center justify-center gap-2 text-xs">
+        <button onclick="triggerFileUpload('medical')" class="btn-press active:scale-95 bg-sky-50 text-sky-800 border border-sky-200 font-extrabold rounded-2xl py-3.5 px-3 flex items-center justify-center gap-2 text-xs">
           <i data-lucide="image-up" class="w-4 h-4"></i>رفع صورة
         </button>
       </div>
@@ -705,40 +747,44 @@ body:has(#app.dark) { background: linear-gradient(160deg, #060B19 0%, #0B132B 55
   <section id="assistant" class="screen">
     <div class="flex items-center justify-between mb-3">
       <div class="flex items-center gap-2.5">
-        <img src="doctor.jpg" alt="د / فهمان" class="w-11 h-11 rounded-full shadow object-cover bg-white">
+        <img src="dr-fahman-avatar.svg" alt="Dr Fahman" class="w-11 h-11 rounded-full object-cover border-2 border-teal-200 shadow-sm shrink-0">
         <div>
-          <h2 class="text-xl font-extrabold leading-tight">د / فهمان</h2>
-          <p class="text-[11px] text-slate-500">المساعد الصيدلي الذكي • باللهجة المصرية</p>
+          <h2 class="text-xl font-extrabold leading-tight">Ask Dr Fahman</h2>
+          <p id="chatSubtitle" class="text-[11px] text-slate-500">المساعد الصيدلي الذكي • باللهجة المصرية</p>
         </div>
       </div>
-      <button onclick="clearChat()" class="btn-press active:scale-95 text-xs font-bold bg-white border border-slate-200 rounded-full px-3 py-1.5 text-slate-600">محادثة جديدة</button>
+      <button id="clearChatButton" onclick="clearChat()" class="btn-press active:scale-95 text-xs font-bold bg-white border border-slate-200 rounded-full px-3 py-1.5 text-slate-600">محادثة جديدة</button>
     </div>
 
     <div class="rounded-2xl bg-amber-50 border border-amber-200 p-3 mb-3 flex items-start gap-2 text-xs text-amber-800">
       <i data-lucide="shield-alert" class="w-4 h-4 shrink-0 mt-0.5"></i>
-      <span><b>تنبيه أمان دائم:</b> إجابات <b>د / فهمان</b> للتوعية الإرشادية فقط ولا تغني عن استشارة الطبيب أو الصيدلي المختص.</span>
+      <span><b id="chatSafetyTitle">تنبيه أمان دائم:</b> <span id="chatSafetyText">إجابات د / فهمان للتوعية الإرشادية فقط ولا تغني عن استشارة الطبيب أو الصيدلي المختص.</span></span>
     </div>
 
     <div id="chatContextPill" class="hidden mb-3 rounded-2xl bg-sky-50 border border-sky-200 px-3 py-2 text-xs text-sky-800 flex items-center justify-between gap-2">
       <span id="chatContextText" class="truncate font-bold"></span>
-      <button onclick="clearChatContext()" class="text-sky-600 font-bold shrink-0">إزالة</button>
+      <button id="chatContextRemove" onclick="clearChatContext()" class="text-sky-600 font-bold shrink-0">إزالة</button>
     </div>
 
     <div id="chatMessages" class="space-y-3 mb-4 min-h-[36dvh]"></div>
 
     <div class="flex flex-wrap gap-1.5 mb-3">
-      <button onclick="askQuick('إيه التركيزات المتوفرة من الدواء ده وأخده قبل ولا بعد الأكل؟')" class="btn-press active:scale-95 text-[11px] font-bold bg-white border border-slate-200 rounded-full px-3 py-1.5 text-sky-800">التركيزات والأكل؟</button>
-      <button onclick="askQuick('إيه البدائل المصرية المتاحة بنفس المادة الفعالة؟')" class="btn-press active:scale-95 text-[11px] font-bold bg-white border border-slate-200 rounded-full px-3 py-1.5 text-sky-800">البدائل المصرية؟</button>
-      <button onclick="askQuick('أعمل إيه لو نسيت جرعة الدواء؟')" class="btn-press active:scale-95 text-[11px] font-bold bg-white border border-slate-200 rounded-full px-3 py-1.5 text-sky-800">نسيت الجرعة؟</button>
+      <button id="chatQuick1" onclick="askQuick('إيه التركيزات المتوفرة من الدواء ده وأخده قبل ولا بعد الأكل؟')" class="btn-press active:scale-95 text-[11px] font-bold bg-white border border-slate-200 rounded-full px-3 py-1.5 text-sky-800">التركيزات والأكل؟</button>
+      <button id="chatQuick2" onclick="askQuick('إيه البدائل المصرية المتاحة بنفس المادة الفعالة؟')" class="btn-press active:scale-95 text-[11px] font-bold bg-white border border-slate-200 rounded-full px-3 py-1.5 text-sky-800">البدائل المصرية؟</button>
+      <button id="chatQuick3" onclick="askQuick('أعمل إيه لو نسيت جرعة الدواء؟')" class="btn-press active:scale-95 text-[11px] font-bold bg-white border border-slate-200 rounded-full px-3 py-1.5 text-sky-800">نسيت الجرعة؟</button>
     </div>
 
+    <input id="chatImageInput" type="file" accept="image/*,application/pdf,.pdf" class="hidden" onchange="handleChatImageSelect(this)">
+    <div id="chatImagePreview" class="hidden mb-2 rounded-2xl border border-sky-100 bg-sky-50 p-2 flex items-center gap-2"></div>
+
     <form onsubmit="sendChat(event)" class="flex gap-2 items-center bg-white border border-slate-200 rounded-full p-1.5 shadow-sm">
+      <button type="button" onclick="$('chatImageInput').click()" class="btn-press h-10 px-3 rounded-full bg-sky-50 text-sky-700 border border-sky-100 flex items-center justify-center gap-1.5 shrink-0 text-[10px] font-extrabold" aria-label="إرفاق صورة أو PDF" title="إرفاق صورة أو PDF"><i data-lucide="paperclip" class="w-4 h-4"></i><span id="chatAttachText">إرفاق</span></button>
       <input id="chatInput" type="text" placeholder="اسأل د / فهمان كتابةً أو بالصوت..." class="flex-1 bg-transparent px-3 py-2 text-sm focus:outline-none">
-      <button id="micBtn" type="button" onclick="toggleVoiceInput()" class="btn-press active:scale-95 w-10 h-10 rounded-full bg-sky-50 text-sky-700 border border-sky-200 flex items-center justify-center shrink-0 transition" aria-label="تسجيل رسالة صوتية" aria-pressed="false" title="تحدث بالصوت (عربي مصري)">
-        <i data-lucide="mic" class="w-4 h-4"></i>
+      <button id="micBtn" type="button" onclick="toggleVoiceInput()" class="btn-press active:scale-95 h-10 min-w-[76px] px-2 rounded-full bg-sky-50 text-sky-700 border border-sky-200 flex items-center justify-center gap-1 shrink-0 transition text-[10px] font-bold" aria-label="تسجيل رسالة صوتية" aria-pressed="false" title="تحدث بالصوت (عربي مصري)">
+        <i data-lucide="mic" class="w-4 h-4"></i><span id="micBtnText">تسجيل</span>
       </button>
-      <button id="chatSendBtn" type="submit" class="btn-press active:scale-95 w-10 h-10 rounded-full bg-sky-600 text-white flex items-center justify-center shrink-0 shadow-sm" aria-label="إرسال">
-        <i data-lucide="arrow-up" class="w-4 h-4"></i>
+      <button id="chatSendBtn" type="submit" class="btn-press active:scale-95 h-10 min-w-[72px] px-2 rounded-full bg-sky-600 text-white flex items-center justify-center gap-1 shrink-0 shadow-sm text-[10px] font-bold" aria-label="إرسال" title="إرسال الرسالة">
+        <i data-lucide="arrow-up" class="w-4 h-4"></i><span id="chatSendText">إرسال</span>
       </button>
     </form>
     <p id="voiceStatus" class="hidden text-[11px] font-bold text-red-600 text-center mt-2">جاري الاستماع... تكلّم الآن باللهجة المصرية</p>
@@ -747,22 +793,78 @@ body:has(#app.dark) { background: linear-gradient(160deg, #060B19 0%, #0B132B 55
   <!-- HISTORY & REMINDERS -->
   <section id="history" class="screen">
     <div class="flex items-center justify-between mb-1">
-      <h2 class="text-2xl font-extrabold">سجل الفحوصات</h2>
-      <button onclick="clearHistory()" class="btn-press text-xs font-bold text-red-600">مسح السجل</button>
+      <h2 id="historyTitle" class="text-2xl font-extrabold">سجل الفحوصات</h2>
+      <button onclick="clearHistory()" class="btn-press active:scale-95 text-[10px] font-bold text-red-700 bg-red-50 border border-red-200 rounded-full px-3 py-2 flex items-center gap-1.5 whitespace-nowrap" aria-label="مسح سجل الفحوصات" title="مسح سجل الفحوصات">
+        <i data-lucide="trash-2" class="w-3.5 h-3.5"></i><span id="clearHistoryText">مسح سجل الفحوصات</span>
+      </button>
     </div>
-    <p class="text-sm text-slate-500 mb-4">الأدوية التي فحصتها ومواعيد منبه الجرعات</p>
+    <p id="historySubtitle" class="text-sm text-slate-500 mb-4">الأدوية التي فحصتها ومواعيد منبه الجرعات</p>
+    <button id="historyReportButton" onclick="openDoctorReport()" class="btn-press active:scale-95 w-full mb-5 bg-gradient-to-l from-sky-600 to-teal-500 text-white font-extrabold rounded-2xl py-3.5 px-4 flex items-center justify-center gap-2 shadow-md text-sm">
+      <i data-lucide="file-text" class="w-5 h-5"></i><span>تجهيز تقرير للطبيب</span>
+    </button>
+    <button id="historyShareButton" onclick="shareHistory()" class="btn-press active:scale-95 w-full -mt-2 mb-5 bg-white text-sky-700 border border-sky-200 font-bold rounded-2xl py-3 flex items-center justify-center gap-2 text-sm">
+      <i data-lucide="share-2" class="w-4 h-4"></i><span>مشاركة سجل الفحوصات</span>
+    </button>
 
     <div class="mb-6">
       <h3 class="font-extrabold text-sm mb-2.5 flex items-center gap-2 text-sky-800">
-        <i data-lucide="alarm-clock" class="w-4 h-4"></i>منبهات الجرعات النشطة
+        <i data-lucide="calendar-clock" class="w-4 h-4"></i><span id="expirySectionTitle">متابعة صلاحية الدواء</span>
+      </h3>
+      <div class="bg-white rounded-2xl border border-sky-100 p-3.5 mb-2.5">
+        <label id="expiryNameLabel" for="expiryDrug" class="text-xs font-bold block mb-1.5">اسم الدواء</label>
+        <input id="expiryDrug" type="text" maxlength="80" placeholder="اكتب اسم الدواء" class="w-full rounded-xl border border-slate-200 p-3 text-sm mb-3">
+        <label id="expiryDateLabel" for="expiryDate" class="text-xs font-bold block mb-1.5">تاريخ انتهاء الصلاحية</label>
+        <input id="expiryDate" type="date" class="w-full rounded-xl border border-slate-200 p-3 text-sm mb-3">
+        <button id="expiryAddButton" onclick="addExpiryItem()" class="btn-press w-full bg-sky-600 text-white font-extrabold rounded-xl py-3 text-sm">إضافة للمتابعة</button>
+      </div>
+      <div id="expiryList" class="space-y-2.5"></div>
+      <p class="text-[11px] text-slate-500 mt-2">تظهر حالة الصلاحية في سجل الفحوصات عند فتحه. تأكد دائمًا من التاريخ المطبوع على العبوة.</p>
+    </div>
+
+    <div class="mb-6">
+      <h3 class="font-extrabold text-sm mb-2.5 flex items-center gap-2 text-sky-800">
+        <i data-lucide="alarm-clock" class="w-4 h-4"></i><span id="remindersSectionTitle">منبهات الجرعات النشطة</span>
       </h3>
       <div id="remindersList" class="space-y-2.5"></div>
     </div>
 
     <h3 class="font-extrabold text-sm mb-2.5 flex items-center gap-2 text-sky-800">
-      <i data-lucide="history" class="w-4 h-4"></i>الفحوصات السابقة
+      <i data-lucide="history" class="w-4 h-4"></i><span id="pastScansTitle">الفحوصات السابقة</span>
     </h3>
     <div id="histList" class="space-y-3"></div>
+    <section class="mt-6">
+      <h3 class="font-extrabold text-sm mb-2.5 flex items-center gap-2 text-amber-700"><i data-lucide="star" class="w-4 h-4"></i>الأدوية المفضلة</h3>
+      <div id="favoritesList" class="space-y-3"></div>
+    </section>
+  </section>
+
+  <section id="dose-log" class="screen">
+    <div class="flex items-center justify-between mb-2">
+      <h2 class="text-2xl font-extrabold">سجل جرعاتي</h2>
+      <i data-lucide="clipboard-check" class="w-6 h-6 text-sky-700"></i>
+    </div>
+    <p class="text-sm text-slate-500 mb-4">الجرعات التي سجلت أنك أخذتها، مع وقت كل جرعة.</p>
+    <div class="rounded-2xl bg-amber-50 border border-amber-200 p-3 mb-4 text-xs text-amber-800">السجل للتذكير الشخصي فقط. اتبع الجرعة التي حددها الطبيب أو الصيدلي.</div>
+    <div id="doseLogList" class="space-y-2.5"></div>
+  </section>
+
+  <section id="doctor-report" class="screen">
+    <div class="report-actions flex items-center justify-between gap-2 mb-4">
+      <button onclick="show('history')" class="btn-press h-10 min-w-[72px] px-2.5 rounded-full bg-white shadow flex items-center justify-center gap-1.5 text-[10px] font-bold text-slate-700 whitespace-nowrap" aria-label="رجوع للسجل" title="رجوع للسجل">
+        <i data-lucide="arrow-right" class="w-4 h-4"></i><span>السجل</span>
+      </button>
+      <h2 class="text-lg font-extrabold">تقرير للطبيب</h2>
+      <button onclick="printDoctorReport()" class="btn-press h-10 min-w-[104px] px-2.5 rounded-full bg-sky-600 text-white shadow flex items-center justify-center gap-1.5 text-[10px] font-bold whitespace-nowrap" aria-label="طباعة التقرير أو حفظه PDF" title="طباعة أو حفظ PDF">
+        <i data-lucide="printer" class="w-4 h-4"></i><span>طباعة / PDF</span>
+      </button>
+    </div>
+    <button class="report-actions btn-press active:scale-95 w-full mb-4 bg-white text-sky-700 border border-sky-200 font-bold rounded-2xl py-3 flex items-center justify-center gap-2 text-sm" onclick="shareDoctorReport()"><i data-lucide="share-2" class="w-4 h-4"></i><span>مشاركة التقرير</span></button>
+    <div class="report-actions rounded-2xl border border-sky-100 bg-white p-4 mb-4 space-y-3 shadow-sm">
+      <div><label for="doctorVisitDate" class="block text-xs font-bold mb-1.5 text-slate-700">تاريخ الزيارة</label><input id="doctorVisitDate" type="date" class="w-full rounded-xl border border-slate-200 p-3 text-sm"></div>
+      <div><label for="doctorNotes" class="block text-xs font-bold mb-1.5 text-slate-700">ملاحظات أو أسئلة للطبيبة</label><textarea id="doctorNotes" rows="3" maxlength="1000" placeholder="اكتب ملاحظاتك أو الأسئلة التي تريد تذكرها" class="w-full rounded-xl border border-slate-200 p-3 text-sm resize-y"></textarea></div>
+      <button onclick="saveDoctorReportDetails()" class="btn-press w-full rounded-xl bg-sky-50 text-sky-700 border border-sky-200 py-2.5 text-xs font-extrabold">حفظ بيانات التقرير</button>
+    </div>
+    <div id="doctorReportContent" class="doctor-report-paper"></div>
   </section>
 
   <!-- NEARBY PHARMACIES & DIAGNOSTIC LABS -->
@@ -791,13 +893,21 @@ body:has(#app.dark) { background: linear-gradient(160deg, #060B19 0%, #0B132B 55
     </button>
 
     <div id="gpsStatus" class="hidden mb-3 rounded-2xl bg-emerald-50 border border-emerald-200 px-3 py-2 text-xs text-emerald-700 font-bold flex items-center gap-2"></div>
+    <div id="placeMapWrap" class="hidden mb-4">
+      <div class="flex items-center gap-3 mb-2 text-[11px] font-bold text-slate-600">
+        <span class="flex items-center gap-1"><span class="inline-block w-3 h-3 rounded-full bg-blue-600"></span>موقعك</span>
+        <span class="flex items-center gap-1"><span class="inline-block w-3 h-3 rounded-full bg-emerald-600"></span>صيدلية / معمل قريب</span>
+      </div>
+      <div id="placeMap" class="place-map" role="application" aria-label="خريطة الأماكن القريبة"></div>
+      <p id="placeMapNote" class="text-[10px] text-slate-500 mt-1.5">اضغط على العلامة لعرض الاسم وفتح الاتجاهات.</p>
+    </div>
     <div id="pharmList" class="space-y-3"></div>
   </section>
 
   <!-- ABOUT -->
   <section id="about" class="screen text-center">
-    <img src="banner.jpg" onerror="this.onerror=null;this.src='image_62b8922b.jpg'" alt="شعار Mid Scan" class="w-full max-w-xs rounded-2xl shadow-sm object-cover mx-auto bg-white">
-    <div class="brand mt-3" style="font-size:32px">Mid Scan</div>
+    <img src="new_logo.png" alt="شعار Med Scan" class="w-20 h-20 rounded-2xl shadow-sm object-cover mx-auto bg-white">
+    <div class="brand mt-3" style="font-size:32px">Med Scan</div>
     <p class="text-sky-700 font-bold text-sm" dir="ltr">Scan before swallow</p>
     <p class="text-xs text-slate-500 mt-2 max-w-xs mx-auto leading-6">منصة طبية ذكية متكاملة في مصر لفحص الأدوية، قراءة الروشتات، وشرح التحاليل والأشعة.</p>
 
@@ -842,11 +952,19 @@ let currentDrug = null;
 let lastPrescription = null;
 let currentUser = JSON.parse(localStorage.getItem('midscan_user') || 'null');
 let scanHistory = JSON.parse(localStorage.getItem('midscan_history') || '[]');
+let favoriteMedicines = JSON.parse(localStorage.getItem('midscan_favorites') || '[]');
 let reminders = JSON.parse(localStorage.getItem('midscan_reminders') || '[]');
+let doseLog = JSON.parse(localStorage.getItem('midscan_dose_log') || '[]');
+let expiryItems = JSON.parse(localStorage.getItem('midscan_expiries') || '[]');
 let chatHistory = [
   { role: 'assistant', text: 'أهلاً بيك يا فندم، أنا **د / فهمان** 👋\nاسألني بالعامية عن أي دواء أو تركيز أو روشتة أو بديل، وهرد عليك ببساطة مع بيانات السوق المصري.' }
 ];
+let chatSending = false;
+let activeChatController = null;
+let chatRequestSequence = 0;
 let chatDrugContext = null;
+let chatImageData = null;
+let chatImageName = '';
 
 /* الكاميرا والأوضاع */
 let mediaStream = null;
@@ -854,6 +972,8 @@ let scanMode = 'barcode';
 let scanPurpose = 'drug'; // 'drug' | 'prescription' | 'medical'
 let medicalScanType = 'auto'; // 'auto' | 'lab' | 'xray'
 let currentPlaceMode = 'pharmacy'; // 'pharmacy' | 'lab'
+let placeLeafletMap = null;
+let placeLeafletLayer = null;
 let facingMode = 'environment';
 let barcodeLoopId = null;
 let barcodeBusy = false;
@@ -862,9 +982,270 @@ const tabs = [
   ['home', 'home', 'الرئيسية'],
   ['assistant', 'stethoscope', 'د / فهمان'],
   ['history', 'history', 'السجل'],
+  ['dose-log', 'clipboard-check', 'سجل جرعاتي'],
   ['pharmacy', 'map-pin', 'الأماكن'],
   ['about', 'info', 'حول']
 ];
+
+/* اختيار اللغة وحفظها على نفس الجهاز. ترجمة واجهة الاستخدام الأساسية فقط؛
+   بيانات الأدوية وتقارير الذكاء الاصطناعي تعتمد على مصدرها وقد تظل بالعربية. */
+const APP_LANGUAGES = [
+  {code:'ar-EG',name:'العربية المصرية',dir:'rtl',nav:['الرئيسية','د / فهمان','السجل','الأماكن','حول'],home:['اختار لغة التطبيق','اختار اللغة اللي تريحك. تقدر تغيرها بعدين.','معلومات الدواء ونتائج التحليل قد تظهر باللغة العربية حسب مصدرها.','اللغة','تأكد من دوائك قبل أن تتناوله','تصوير الدواء أو الباركود','إرسال صورة للدواء من الهاتف']},
+  {code:'ar',name:'العربية الفصحى',dir:'rtl',nav:['الرئيسية','المساعد الطبي','السجل','الأماكن','حول'],home:['اختر لغة التطبيق','اختر اللغة التي تفضلها. يمكنك تغييرها لاحقًا.','قد تظهر معلومات الدواء ونتائج التحليل باللغة العربية حسب مصدرها.','اللغة','تحقق من دوائك قبل تناوله','صوّر الدواء أو الباركود','إرسال صورة الدواء من الهاتف']},
+  {code:'en',name:'English',dir:'ltr',nav:['Home','Assistant','History','Nearby','About'],home:['Choose app language','Choose your preferred language. You can change it later.','Medicine information and analysis results may remain in Arabic, depending on their source.','Language','Check your medicine before taking it','Scan medicine or barcode','Upload a medicine photo']},
+  {code:'es',name:'Español',dir:'ltr',nav:['Inicio','Asistente','Historial','Cerca','Acerca de'],home:['Elige el idioma','Elige tu idioma. Puedes cambiarlo después.','La información del medicamento y los resultados pueden aparecer en árabe.','Idioma','Revisa tu medicamento antes de tomarlo','Escanear medicamento o código','Subir foto del medicamento']},
+  {code:'de',name:'Deutsch',dir:'ltr',nav:['Startseite','Assistent','Verlauf','In der Nähe','Über'],home:['App-Sprache wählen','Wähle deine Sprache. Du kannst sie später ändern.','Medikamenteninfos und Analyseergebnisse können je nach Quelle auf Arabisch sein.','Sprache','Prüfe dein Medikament vor der Einnahme','Medikament oder Barcode scannen','Medikamentenfoto hochladen']},
+  {code:'fr',name:'Français',dir:'ltr',nav:['Accueil','Assistant','Historique','À proximité','À propos'],home:['Choisir la langue','Choisissez votre langue. Vous pourrez la modifier plus tard.','Les informations sur les médicaments et les résultats peuvent rester en arabe.','Langue','Vérifiez votre médicament avant de le prendre','Scanner le médicament ou le code-barres','Importer une photo du médicament']},
+  {code:'it',name:'Italiano',dir:'ltr',nav:['Home','Assistente','Cronologia','Vicino','Info'],home:['Scegli la lingua','Scegli la lingua che preferisci. Puoi cambiarla dopo.','Le informazioni sui medicinali e i risultati potrebbero restare in arabo.','Lingua','Controlla il medicinale prima di assumerlo','Scansiona medicinale o codice','Carica una foto del medicinale']},
+  {code:'pt',name:'Português',dir:'ltr',nav:['Início','Assistente','Histórico','Por perto','Sobre'],home:['Escolha o idioma','Escolha seu idioma. Você pode alterá-lo depois.','As informações sobre medicamentos e resultados podem permanecer em árabe.','Idioma','Confira o medicamento antes de tomar','Escanear medicamento ou código','Enviar foto do medicamento']},
+  {code:'zh',name:'中文（简体）',dir:'ltr',nav:['首页','助手','记录','附近','关于'],home:['选择应用语言','选择你喜欢的语言，之后可以更改。','药品信息和分析结果可能因来源而以阿拉伯语显示。','语言','服用前请确认药品','扫描药品或条码','上传药品照片']},
+  {code:'ja',name:'日本語',dir:'ltr',nav:['ホーム','アシスタント','履歴','近く','アプリ情報'],home:['アプリの言語を選択','使いたい言語を選んでください。後で変更できます。','薬の情報や解析結果は、情報源によりアラビア語の場合があります。','言語','服用前に薬を確認','薬またはバーコードをスキャン','薬の写真をアップロード']},
+  {code:'ko',name:'한국어',dir:'ltr',nav:['홈','도우미','기록','주변','정보'],home:['앱 언어 선택','원하는 언어를 선택하세요. 나중에 변경할 수 있습니다.','의약품 정보와 분석 결과는 출처에 따라 아랍어로 표시될 수 있습니다.','언어','복용 전에 약을 확인하세요','약 또는 바코드 스캔','약 사진 업로드']},
+  {code:'tr',name:'Türkçe',dir:'ltr',nav:['Ana sayfa','Asistan','Geçmiş','Yakında','Hakkında'],home:['Uygulama dilini seç','Tercih ettiğin dili seç. Daha sonra değiştirebilirsin.','İlaç bilgileri ve analiz sonuçları kaynağa bağlı olarak Arapça olabilir.','Dil','Kullanmadan önce ilacını kontrol et','İlaç veya barkod tara','İlaç fotoğrafı yükle']},
+  {code:'ru',name:'Русский',dir:'ltr',nav:['Главная','Помощник','История','Рядом','О приложении'],home:['Выберите язык приложения','Выберите язык. Его можно изменить позже.','Информация о лекарствах и результаты могут быть на арабском языке.','Язык','Проверьте лекарство перед приемом','Сканировать лекарство или штрихкод','Загрузить фото лекарства']},
+  {code:'hi',name:'हिन्दी',dir:'ltr',nav:['होम','सहायक','इतिहास','आस-पास','जानकारी'],home:['ऐप की भाषा चुनें','अपनी पसंद की भाषा चुनें। आप इसे बाद में बदल सकते हैं।','दवा की जानकारी और विश्लेषण के नतीजे स्रोत के अनुसार अरबी में हो सकते हैं।','भाषा','दवा लेने से पहले उसकी जाँच करें','दवा या बारकोड स्कैन करें','दवा की तस्वीर अपलोड करें']},
+  {code:'ur',name:'اردو',dir:'rtl',nav:['صفحۂ اول','معاون','سابقہ','قریب','تعارف'],home:['ایپ کی زبان منتخب کریں','اپنی پسند کی زبان منتخب کریں، بعد میں بدل سکتے ہیں۔','دوا کی معلومات اور تجزیے کے نتائج عربی میں ہو سکتے ہیں۔','زبان','دوا لینے سے پہلے اسے چیک کریں','دوا یا بارکوڈ اسکین کریں','دوا کی تصویر اپ لوڈ کریں']}
+];
+let appLanguage = localStorage.getItem('medscan_language') || 'ar-EG';
+const HISTORY_UI = {
+ 'ar-EG':['سجل الفحوصات','الأدوية اللي فحصتها ومواعيد منبه الجرعات','تجهيز تقرير للطبيب','مشاركة سجل الفحوصات','متابعة صلاحية الدواء','اسم الدواء','تاريخ انتهاء الصلاحية','إضافة للمتابعة','منبهات الجرعات النشطة','الفحوصات السابقة','مسح سجل الفحوصات'],
+ ar:['سجل الفحوصات','الأدوية التي فحصتها ومواعيد منبه الجرعات','إعداد تقرير للطبيب','مشاركة سجل الفحوصات','متابعة صلاحية الدواء','اسم الدواء','تاريخ انتهاء الصلاحية','إضافة للمتابعة','منبهات الجرعات النشطة','الفحوصات السابقة','مسح سجل الفحوصات'],
+ en:['Scan history','Medicines you scanned and dose reminders','Prepare doctor report','Share scan history','Medicine expiry tracking','Medicine name','Expiry date','Add to tracking','Active dose reminders','Previous scans','Clear scan history'],
+ es:['Historial de escaneos','Medicamentos escaneados y recordatorios de dosis','Preparar informe médico','Compartir historial','Control de caducidad','Nombre del medicamento','Fecha de caducidad','Añadir al seguimiento','Recordatorios activos','Escaneos anteriores','Borrar historial'],
+ de:['Scan-Verlauf','Gescannte Medikamente und Einnahmeerinnerungen','Arztbericht erstellen','Verlauf teilen','Haltbarkeit überwachen','Medikamentenname','Verfallsdatum','Zur Überwachung hinzufügen','Aktive Einnahmeerinnerungen','Frühere Scans','Verlauf löschen'],
+ fr:['Historique des scans','Médicaments scannés et rappels de prise','Préparer un rapport médical','Partager l’historique','Suivi de péremption','Nom du médicament','Date de péremption','Ajouter au suivi','Rappels actifs','Scans précédents','Effacer l’historique'],
+ it:['Cronologia scansioni','Medicinali scansionati e promemoria','Prepara il rapporto medico','Condividi cronologia','Controllo scadenza','Nome del medicinale','Data di scadenza','Aggiungi al monitoraggio','Promemoria attivi','Scansioni precedenti','Cancella cronologia'],
+ pt:['Histórico de exames','Medicamentos examinados e lembretes','Preparar relatório médico','Compartilhar histórico','Acompanhar validade','Nome do medicamento','Data de validade','Adicionar ao acompanhamento','Lembretes ativos','Exames anteriores','Limpar histórico'],
+ zh:['扫描记录','已扫描药品和服药提醒','准备医生报告','分享扫描记录','药品有效期跟踪','药品名称','有效期','添加跟踪','有效提醒','以前的扫描','清除记录'],
+ ja:['スキャン履歴','スキャンした薬と服用リマインダー','医師向けレポートを作成','履歴を共有','薬の期限を管理','薬の名前','使用期限','管理に追加','有効なリマインダー','以前のスキャン','履歴を消去'],
+ ko:['검사 기록','스캔한 약과 복용 알림','의사 보고서 준비','기록 공유','의약품 유효기간 관리','의약품 이름','유효기간','추적에 추가','활성 복용 알림','이전 검사','기록 삭제'],
+ tr:['Tarama geçmişi','Taranan ilaçlar ve doz hatırlatıcıları','Doktor raporu hazırla','Geçmişi paylaş','İlaç son kullanma takibi','İlaç adı','Son kullanma tarihi','Takibe ekle','Etkin doz hatırlatıcıları','Önceki taramalar','Geçmişi temizle'],
+ ru:['История сканирования','Проверенные лекарства и напоминания','Подготовить отчет врачу','Поделиться историей','Контроль срока годности','Название лекарства','Срок годности','Добавить в отслеживание','Активные напоминания','Предыдущие проверки','Очистить историю'],
+ hi:['स्कैन इतिहास','स्कैन की गई दवाएँ और खुराक रिमाइंडर','डॉक्टर की रिपोर्ट तैयार करें','इतिहास साझा करें','दवा की समय-सीमा ट्रैक करें','दवा का नाम','समाप्ति तिथि','ट्रैकिंग में जोड़ें','सक्रिय खुराक रिमाइंडर','पिछले स्कैन','इतिहास मिटाएँ'],
+ ur:['جانچ کا ریکارڈ','جانچی گئی ادویات اور خوراک کی یاددہانیاں','ڈاکٹر کی رپورٹ تیار کریں','ریکارڈ شیئر کریں','دواؤں کی میعاد کی نگرانی','دوا کا نام','میعاد ختم ہونے کی تاریخ','نگرانی میں شامل کریں','فعال خوراک یاددہانیاں','پچھلی جانچ','ریکارڈ صاف کریں']
+};
+function openLanguagePicker() {
+  const box = $('languageChoices');
+  box.innerHTML = APP_LANGUAGES.map(l => `<button class="language-choice" onclick="selectAppLanguage('${l.code}')" lang="${l.code}" dir="${l.dir}">${l.name}${l.code===appLanguage?' ✓':''}</button>`).join('');
+  $('languagePicker').classList.add('open');
+}
+function selectAppLanguage(code) {
+  const changed = code !== appLanguage;
+  appLanguage = code;
+  localStorage.setItem('medscan_language', code);
+  $('languagePicker').classList.remove('open');
+  if (changed && typeof chatHistory !== 'undefined') {
+    if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+    speechRequestId++;
+    clearTimeout(speechWatchdog);
+    speakingMsgIdx = -1;
+    chatRequestSequence++;
+    activeChatController?.abort();
+    chatSending = false;
+    $('chatSendBtn').disabled = false;
+    chatHistory = [{ role: 'assistant', text: CHAT_WELCOME[code] || CHAT_WELCOME.ar }];
+    chatDrugContext = null;
+  }
+  applyAppLanguage();
+  if (changed) toast('اتغيرت اللغة وبدأت محادثة جديدة');
+}
+function applyAppLanguage() {
+  const lang = APP_LANGUAGES.find(x => x.code === appLanguage) || APP_LANGUAGES[0];
+  if (['ar-EG','ar','ur'].includes(lang.code)) restoreArabicUiText();
+  document.documentElement.lang = lang.code;
+  document.documentElement.dir = lang.dir;
+  $('languageTitle').textContent = lang.home[0];
+  $('languageHint').textContent = lang.home[1];
+  $('languageNote').textContent = lang.home[2];
+  const navText = document.querySelectorAll('#nav .tab span');
+  lang.nav.forEach((text,i) => { if (navText[i]) navText[i].textContent = text; });
+  const langButton = document.querySelector('[onclick="openLanguagePicker()"]');
+  if (langButton) { langButton.textContent = '🌐 Language'; langButton.setAttribute('aria-label', 'Language'); }
+  const hist = HISTORY_UI[lang.code] || HISTORY_UI.ar;
+  const historyIds = ['historyTitle','historySubtitle',null,null,'expirySectionTitle','expiryNameLabel','expiryDateLabel','expiryAddButton','remindersSectionTitle','pastScansTitle','clearHistoryText'];
+  historyIds.forEach((id,i) => {
+    if (!id) return;
+    const node = $(id);
+    if (!node) return;
+    if (id === 'historyReportButton' || id === 'historyShareButton') return;
+    node.textContent = hist[i];
+  });
+  $('historyReportButton')?.querySelector('span') && ($('historyReportButton').querySelector('span').textContent = hist[2]);
+  $('historyShareButton')?.querySelector('span') && ($('historyShareButton').querySelector('span').textContent = hist[3]);
+  const clearButton = document.querySelector('#history button[onclick="clearHistory()"]');
+  if (clearButton) clearButton.title = hist[10];
+  const expiryInput = $('expiryDrug');
+  if (expiryInput) expiryInput.placeholder = lang.code === 'en' ? 'Enter medicine name' : hist[5];
+  if (typeof chatHistory !== 'undefined' && chatHistory.length === 1) {
+    chatHistory[0].text = CHAT_WELCOME[lang.code] || CHAT_WELCOME.ar;
+    if ($('chatMessages')) renderChat();
+  }
+  if (typeof applyChatLanguage === 'function') applyChatLanguage();
+  if ($('history')?.classList.contains('active')) renderHistoryAndReminders();
+  const homeTexts = document.querySelectorAll('#home .glass > p, #home .scanbtn span, #home button[onclick^="triggerFileUpload"] span');
+  [lang.home[4],lang.home[5],lang.home[6]].forEach((text,i) => { if(homeTexts[i]) homeTexts[i].textContent=text; });
+  scheduleUiTranslation();
+}
+
+/* Translate visible screen text on demand and cache it per language/device. */
+const uiTextOriginals = new WeakMap();
+const uiAttributeOriginals = new WeakMap();
+let uiTranslationBusy = false;
+let uiTranslationPending = false;
+let uiTranslationTimer = null;
+let uiTranslationCache = {};
+try { uiTranslationCache = JSON.parse(localStorage.getItem('medscan_ui_translations') || '{}'); } catch {}
+
+function isUiTextExcluded(element) {
+  return !element || !!element.closest('script,style,textarea, #chatMessages, #languagePicker, .brand, .drug-display-name, [data-preserve-language], .leaflet-control-attribution, [dir="ltr"]');
+}
+
+function restoreArabicUiText() {
+  const walker = document.createTreeWalker(document.getElementById('app'), NodeFilter.SHOW_TEXT);
+  let node;
+  while ((node = walker.nextNode())) {
+    const source = uiTextOriginals.get(node);
+    if (source !== undefined) node.nodeValue = source;
+  }
+  document.querySelectorAll('#app [placeholder], #app [title], #app [aria-label]').forEach(el => {
+    const values = uiAttributeOriginals.get(el);
+    if (values) Object.entries(values).forEach(([attr, value]) => el.setAttribute(attr, value));
+  });
+}
+
+function scheduleUiTranslation() {
+  if (['ar-EG','ar','ur'].includes(appLanguage)) return;
+  clearTimeout(uiTranslationTimer);
+  uiTranslationTimer = setTimeout(() => translateActiveScreen(), 350);
+}
+
+async function translateActiveScreen() {
+  if (uiTranslationBusy) { uiTranslationPending = true; return; }
+  uiTranslationBusy = true;
+  try {
+    do {
+      uiTranslationPending = false;
+      const screen = document.querySelector('.screen.active');
+      const roots = [screen, $('nav')];
+      if ($('sheet')?.classList.contains('open')) roots.push($('sheet'));
+      if ($('loading')?.classList.contains('on')) roots.push($('loading'));
+      if ($('toast')?.classList.contains('show')) roots.push($('toast'));
+      const langCode = appLanguage;
+      if (!screen || ['ar-EG','ar','ur'].includes(langCode)) continue;
+      const cache = uiTranslationCache[langCode] || (uiTranslationCache[langCode] = {});
+      const records = [];
+      const attrRecords = [];
+      roots.filter(Boolean).forEach(root => {
+        const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+        let node;
+        while ((node = walker.nextNode())) {
+          if (isUiTextExcluded(node.parentElement)) continue;
+          const source = uiTextOriginals.get(node) ?? node.nodeValue;
+          if (!source || !source.trim() || !/[\u0600-\u06FF]/.test(source)) continue;
+          uiTextOriginals.set(node, source);
+          records.push({ node, source });
+        }
+        root.querySelectorAll('[placeholder],[title],[aria-label]').forEach(el => {
+          if (isUiTextExcluded(el)) return;
+          ['placeholder','title','aria-label'].forEach(attr => {
+            if (!el.hasAttribute(attr)) return;
+            let values = uiAttributeOriginals.get(el);
+            if (!values) { values = {}; uiAttributeOriginals.set(el, values); }
+            const source = values[attr] ?? el.getAttribute(attr);
+            if (!source || !/[\u0600-\u06FF]/.test(source)) return;
+            values[attr] = source;
+            attrRecords.push({ el, attr, source });
+          });
+        });
+      });
+      const unique = [...new Set([...records, ...attrRecords].map(item => item.source))];
+      const missing = unique.filter(source => !cache[source]);
+      for (let i = 0; i < missing.length; i += 60) {
+        const batch = missing.slice(i, i + 60);
+        try {
+          const result = await apiFetch('/api/translate-ui', {
+            method: 'POST', headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ language: langCode, texts: batch })
+          });
+          batch.forEach((source, j) => { cache[source] = result.translations?.[j] || source; });
+        } catch (error) {
+          console.warn('Could not translate this screen:', error);
+          break;
+        }
+      }
+      if (langCode !== appLanguage || !screen.classList.contains('active')) continue;
+      records.forEach(({node, source}) => { if (cache[source]) node.nodeValue = cache[source]; });
+      attrRecords.forEach(({el, attr, source}) => { if (cache[source]) el.setAttribute(attr, cache[source]); });
+      try { localStorage.setItem('medscan_ui_translations', JSON.stringify(uiTranslationCache)); } catch {}
+    } while (uiTranslationPending);
+  } finally {
+    uiTranslationBusy = false;
+    if (uiTranslationPending) scheduleUiTranslation();
+  }
+}
+
+const uiTranslationObserver = new MutationObserver(() => scheduleUiTranslation());
+uiTranslationObserver.observe(document.getElementById('app'), { childList: true, subtree: true });
+
+const CHAT_WELCOME = {
+ 'ar-EG':'أهلاً بيك، أنا **د / فهمان** 👋 اسألني عن الدواء أو الروشتة وهرد عليك بالمصري.',
+ ar:'مرحبًا، أنا **د / فهمان** 👋 اسألني عن دواء أو روشتة وسأجيبك بالعربية الفصحى.',
+ en:'Hello, I’m **Dr. Fahman** 👋 Ask me about a medicine or prescription.',
+ es:'Hola, soy **Dr. Fahman** 👋 Pregúntame sobre un medicamento o una receta.',
+ de:'Hallo, ich bin **Dr. Fahman** 👋 Frag mich zu einem Medikament oder Rezept.',
+ fr:'Bonjour, je suis **Dr Fahman** 👋 Posez-moi vos questions sur un médicament ou une ordonnance.',
+ it:'Ciao, sono **Dr. Fahman** 👋 Chiedimi informazioni su un medicinale o una ricetta.',
+ pt:'Olá, sou o **Dr. Fahman** 👋 Pergunte sobre um medicamento ou uma receita.',
+ zh:'你好，我是**法赫曼医生** 👋 可以问我有关药品或处方的问题。',
+ ja:'こんにちは、**ファハマン医師**です 👋 薬や処方箋について質問してください。',
+ ko:'안녕하세요, **파흐만 의사**입니다 👋 약이나 처방전에 대해 질문하세요.',
+ tr:'Merhaba, ben **Dr. Fahman** 👋 İlaç veya reçete hakkında soru sorabilirsin.',
+ ru:'Здравствуйте, я **доктор Фахман** 👋 Задайте вопрос о лекарстве или рецепте.',
+ hi:'नमस्ते, मैं **डॉ. फ़हमान** हूँ 👋 दवा या पर्चे के बारे में पूछें।',
+ ur:'السلام علیکم، میں **ڈاکٹر فہمان** ہوں 👋 دوا یا نسخے کے بارے میں پوچھیں۔'
+};
+const CHAT_UI = {
+ 'ar-EG':['مساعد الأدوية • بيرد بالمصري','محادثة جديدة','تنبيه أمان:','الإجابات للتوعية فقط ومش بديل عن الطبيب أو الصيدلي.','إزالة','اكتب سؤالك بأي لغة...','الجرعة والأكل؟','بديل بنفس المادة؟','لو نسيت الجرعة؟','تسجيل','إرسال','إيه الجرعة وطريقة الاستخدام؟','إيه البدائل بنفس المادة الفعالة؟','أعمل إيه لو نسيت جرعة؟','د / فهمان بيكتب الرد...'],
+ ar:['المساعد الدوائي • يجيب بالعربية','محادثة جديدة','تنبيه أمان:','الإجابات للتوعية ولا تغني عن الطبيب أو الصيدلي.','إزالة','اكتب سؤالك بأي لغة...','الجرعة والطعام؟','بديل بالمادة نفسها؟','إذا نسيت الجرعة؟','تسجيل','إرسال','ما الجرعة وطريقة الاستخدام؟','ما البدائل التي تحتوي على المادة الفعالة نفسها؟','ماذا أفعل إذا نسيت جرعة؟','يكتب د / فهمان الرد...'],
+ en:['Medicine assistant • replies in English','New chat','Safety note:','For general information only; not a substitute for a doctor or pharmacist.','Remove','Type your question in any language...','Dose and food?','Same-ingredient alternatives?','Missed a dose?','Record','Send','What is the usual dose and should it be taken with food?','What alternatives have the same active ingredient?','What should I do if I miss a dose?','Dr. Fahman is replying...'],
+ es:['Asistente de medicamentos • responde en español','Nuevo chat','Aviso de seguridad:','Solo información general; no sustituye a un médico o farmacéutico.','Quitar','Escribe tu pregunta en cualquier idioma...','¿Dosis y comida?','¿Alternativas con el mismo ingrediente?','¿Olvidaste una dosis?','Grabar','Enviar','¿Cuál es la dosis habitual y se toma con comida?','¿Qué alternativas tienen el mismo principio activo?','¿Qué hago si olvido una dosis?','Dr. Fahman está respondiendo...'],
+ de:['Medikamentenhilfe • antwortet auf Deutsch','Neuer Chat','Sicherheitshinweis:','Nur allgemeine Informationen; kein Ersatz für Arzt oder Apotheker.','Entfernen','Schreibe deine Frage in beliebiger Sprache...','Dosis und Essen?','Alternativen mit gleichem Wirkstoff?','Dosis vergessen?','Aufnehmen','Senden','Wie wird das Medikament üblicherweise dosiert und mit Essen eingenommen?','Welche Alternativen enthalten denselben Wirkstoff?','Was soll ich tun, wenn ich eine Dosis vergessen habe?','Dr. Fahman antwortet...'],
+ fr:['Assistant médicaments • répond en français','Nouvelle discussion','Note de sécurité :','Information générale uniquement ; ne remplace pas un médecin ou pharmacien.','Retirer','Écrivez votre question dans la langue de votre choix...','Dose et repas ?','Même principe actif ?','Dose oubliée ?','Enregistrer','Envoyer','Quelle est la dose habituelle et faut-il le prendre avec un repas ?','Quelles alternatives ont le même principe actif ?','Que faire si j’oublie une dose ?','Le Dr Fahman répond...'],
+ it:['Assistente farmaci • risponde in italiano','Nuova chat','Avviso di sicurezza:','Solo informazioni generali; non sostituisce medico o farmacista.','Rimuovi','Scrivi la domanda in qualsiasi lingua...','Dose e cibo?','Stesso principio attivo?','Dose dimenticata?','Registra','Invia','Qual è la dose abituale e va preso con il cibo?','Quali alternative hanno lo stesso principio attivo?','Cosa faccio se dimentico una dose?','Il dott. Fahman sta rispondendo...'],
+ pt:['Assistente de medicamentos • responde em português','Nova conversa','Aviso de segurança:','Apenas informação geral; não substitui médico ou farmacêutico.','Remover','Escreva sua pergunta em qualquer idioma...','Dose e comida?','Mesmo princípio ativo?','Esqueceu uma dose?','Gravar','Enviar','Qual é a dose habitual e deve ser tomado com comida?','Quais alternativas têm o mesmo princípio ativo?','O que faço se esquecer uma dose?','Dr. Fahman está respondendo...'],
+ zh:['药品助手 • 使用中文回复','新对话','安全提示：','仅供一般参考，不能替代医生或药师。','移除','可用任何语言输入问题…','剂量和饮食？','相同成分的替代药？','忘记服药？','录音','发送','通常剂量是多少？需要随餐服用吗？','有哪些药含有相同的有效成分？','如果忘记服药该怎么办？','法赫曼医生正在回复…'],
+ ja:['お薬アシスタント • 日本語で回答','新しいチャット','安全上の注意：','一般情報のみです。医師や薬剤師への相談に代わるものではありません。','削除','どの言語でも質問できます…','用量と食事？','同じ成分の代替薬？','飲み忘れたら？','録音','送信','通常の用量と食事との関係を教えてください。','同じ有効成分を含む代替薬はありますか？','飲み忘れた場合はどうすればよいですか？','ファハマン医師が返信中…'],
+ ko:['의약품 도우미 • 한국어로 답변','새 대화','안전 안내:','일반 정보이며 의사나 약사의 상담을 대신하지 않습니다.','삭제','어떤 언어로든 질문을 입력하세요…','복용량과 식사?','같은 성분의 대체약?','복용을 잊었다면?','녹음','전송','일반적인 복용량과 식사와의 관계를 알려 주세요.','같은 유효 성분을 가진 대체약은 무엇인가요?','복용을 잊으면 어떻게 해야 하나요?','파흐만 의사가 답변 중…'],
+ tr:['İlaç asistanı • Türkçe yanıt verir','Yeni sohbet','Güvenlik notu:','Yalnızca genel bilgilendirme; doktor veya eczacının yerini tutmaz.','Kaldır','Sorunu istediğin dilde yaz...','Doz ve yemek?','Aynı etken madde?','Dozu unuttun mu?','Kaydet','Gönder','Genel doz nedir, yemekle mi alınmalı?','Aynı etken maddeye sahip alternatifler nelerdir?','Bir dozu unutursam ne yapmalıyım?','Dr. Fahman yanıtlıyor...'],
+ ru:['Помощник по лекарствам • отвечает по-русски','Новый чат','Важно:','Только общая информация; не заменяет консультацию врача или фармацевта.','Убрать','Введите вопрос на любом языке...','Доза и еда?','Тот же активный компонент?','Пропустили дозу?','Запись','Отправить','Какая обычная дозировка и принимать ли с едой?','Какие аналоги содержат то же действующее вещество?','Что делать, если я пропустил дозу?','Доктор Фахман отвечает...'],
+ hi:['दवा सहायक • हिंदी में जवाब','नई चैट','सुरक्षा सूचना:','केवल सामान्य जानकारी; डॉक्टर या फार्मासिस्ट की सलाह का विकल्प नहीं।','हटाएँ','अपना सवाल किसी भी भाषा में लिखें…','खुराक और खाना?','समान घटक वाली दवा?','खुराक छूट गई?','रिकॉर्ड','भेजें','सामान्य खुराक क्या है और क्या इसे खाने के साथ लेना चाहिए?','समान सक्रिय घटक वाले विकल्प कौन से हैं?','खुराक भूल जाने पर क्या करें?','डॉ. फ़हमान जवाब दे रहे हैं…'],
+ ur:['ادویات کا معاون • اردو میں جواب','نئی گفتگو','حفاظتی نوٹ:','صرف عام معلومات؛ ڈاکٹر یا فارماسسٹ کے مشورے کا متبادل نہیں۔','ہٹائیں','اپنا سوال کسی بھی زبان میں لکھیں…','خوراک اور کھانا؟','اسی جزو کا متبادل؟','خوراک بھول گئے؟','ریکارڈ','بھیجیں','عام خوراک کیا ہے اور کیا اسے کھانے کے ساتھ لینا چاہیے؟','اسی فعال جزو کے متبادل کون سے ہیں؟','خوراک بھولنے پر کیا کروں؟','ڈاکٹر فہمان جواب دے رہے ہیں…']
+};
+function applyChatLanguage() {
+  const ui = CHAT_UI[appLanguage] || CHAT_UI.ar;
+  $('chatSubtitle').textContent = ui[0];
+  $('clearChatButton').textContent = ui[1];
+  $('chatSafetyTitle').textContent = ui[2];
+  $('chatSafetyText').textContent = ui[3];
+  $('chatContextRemove').textContent = ui[4];
+  $('chatInput').placeholder = ui[5];
+  [1,2,3].forEach((n,i) => {
+    const button = $(`chatQuick${n}`);
+    button.textContent = ui[6+i];
+    button.onclick = () => askQuick(ui[11+i]);
+  });
+  $('micBtnText').textContent = ui[9];
+  $('chatSendText').textContent = ui[10];
+  $('chatAttachText').textContent = CHAT_ATTACHMENT_LABELS[appLanguage] || CHAT_ATTACHMENT_LABELS.ar;
+  $('chatImageInput').setAttribute('aria-label', CHAT_ATTACHMENT_LABELS[appLanguage] || CHAT_ATTACHMENT_LABELS.ar);
+  $('micBtn').title = ui[9];
+  $('chatSendBtn').title = ui[10];
+}
+
+const CHAT_ATTACHMENT_LABELS = {
+  'ar-EG':'إرفاق', ar:'إرفاق', en:'Attach', es:'Adjuntar', de:'Datei', fr:'Joindre', it:'Allega', pt:'Anexar',
+  zh:'附件', ja:'添付', ko:'첨부', tr:'Ekle', ru:'Файл', hi:'फ़ाइल', ur:'منسلک کریں'
+};
 
 function toast(msg) {
   const e = $('toast');
@@ -883,9 +1264,11 @@ function escapeHtml(str) {
 }
 
 function drawNav(active) {
-  $('nav').innerHTML = tabs.map(t =>
+  const lang = APP_LANGUAGES.find(item => item.code === appLanguage) || APP_LANGUAGES[0];
+  const doseNavLabels = {'ar-EG':'سجل جرعاتي',ar:'سجل جرعاتي',en:'Dose log',es:'Dosis',de:'Dosisprotokoll',fr:'Prises',it:'Dosi',pt:'Doses',zh:'服药记录',ja:'服薬記録',ko:'복용 기록',tr:'Doz kaydı',ru:'Журнал доз',hi:'खुराक लॉग',ur:'خوراک کا ریکارڈ'};
+  $('nav').innerHTML = tabs.map((t, i) =>
     `<button class="tab ${t[0] === active ? 'on' : ''}" onclick="show('${t[0]}')">
-      <i data-lucide="${t[1]}" class="w-5 h-5"></i><span>${t[2]}</span>
+      <i data-lucide="${t[1]}" class="w-5 h-5"></i><span>${t[0] === 'dose-log' ? doseNavLabels[appLanguage] : (lang.nav[i < 3 ? i : i - 1] || t[2])}</span>
     </button>`
   ).join('');
   L();
@@ -896,13 +1279,16 @@ function show(id) {
   document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
   $(id).classList.add('active');
   $(id).scrollTop = 0;
-  $('nav').style.display = id === 'screen-scanner' ? 'none' : 'flex';
-  drawNav(['home', 'assistant', 'history', 'pharmacy', 'about'].includes(id) ? id : 'home');
+  $('nav').style.display = ['screen-scanner', 'doctor-report'].includes(id) ? 'none' : 'flex';
+  drawNav(['home', 'assistant', 'history', 'dose-log', 'pharmacy', 'about'].includes(id) ? id : 'home');
   if (id === 'history') renderHistoryAndReminders();
+  if (id === 'dose-log') renderDoseLog();
   if (id === 'assistant') renderChat();
+  if (id === 'pharmacy' && placeLeafletMap) setTimeout(() => placeLeafletMap.invalidateSize(), 120);
   if (id === 'pharmacy' && getSavedLocation()) {
     locateAndFindPlaces(currentPlaceMode, false);
   }
+  scheduleUiTranslation();
 }
 
 function playSplash() {
@@ -997,7 +1383,58 @@ function normalizeAr(s) {
 }
 
 function medDisplayName(m) {
-  return m.arabic_name || m.trade_name || m.name || 'دواء';
+  const rtlLocale = ['ar-EG','ar','ur'].includes(appLanguage);
+  return (rtlLocale ? (m.arabic_name || m.trade_name || m.name) : (m.trade_name || m.name || m.arabic_name)) || 'Medicine';
+}
+
+function displayDrugName(item) {
+  const rtlLocale = ['ar-EG','ar','ur'].includes(appLanguage);
+  return (rtlLocale ? (item.name || item.trade_name) : (item.trade_name || item.name)) || 'Medicine';
+}
+function localizedDrugStatus(expired, licensed) {
+  const words = {
+    'ar-EG':['منتهي الصلاحية','مرخص','غير مسجل'], ar:['منتهي الصلاحية','مرخص','غير مسجل'],
+    en:['Expired','Registered','Not registered'], es:['Caducado','Registrado','No registrado'],
+    de:['Abgelaufen','Registriert','Nicht registriert'], fr:['Périmé','Enregistré','Non enregistré'],
+    it:['Scaduto','Registrato','Non registrato'], pt:['Vencido','Registrado','Não registrado'],
+    zh:['已过期','已注册','未注册'], ja:['期限切れ','登録済み','未登録'],
+    ko:['만료됨','등록됨','미등록'], tr:['Süresi dolmuş','Kayıtlı','Kayıtlı değil'],
+    ru:['Истек срок','Зарегистрировано','Не зарегистрировано'], hi:['समाप्त','पंजीकृत','पंजीकृत नहीं'],
+    ur:['میعاد ختم','رجسٹرڈ','رجسٹرڈ نہیں']
+  };
+  const set = words[appLanguage] || words.ar;
+  return expired ? set[0] : (licensed ? set[1] : set[2]);
+}
+
+function speechLanguageCode() {
+  return ({'ar-EG':'ar-EG', ar:'ar', en:'en-US', es:'es-ES', de:'de-DE', fr:'fr-FR', it:'it-IT', pt:'pt-BR', zh:'zh-CN', ja:'ja-JP', ko:'ko-KR', tr:'tr-TR', ru:'ru-RU', hi:'hi-IN', ur:'ur-PK'})[appLanguage] || 'ar-EG';
+}
+
+function preferredSpeechVoice(voices) {
+  const target = speechLanguageCode().toLowerCase();
+  const languageVoices = voices.filter(voice => voice.lang &&
+    (voice.lang.toLowerCase() === target || voice.lang.toLowerCase().startsWith(target.split('-')[0])));
+  const femaleName = /female|woman|zira|samantha|sara|sarah|helena|eva|anna|aria|jenny|sonia|lucia|elena|paola|salma|hoda|reem|layla|maria|monica|ava|michelle|amber|natasha|susan|karen|tessa|victoria|siri|google.*female/i;
+  return languageVoices.find(voice => femaleName.test(voice.name || ''))
+    || languageVoices[0]
+    || voices.find(voice => voice.lang && voice.lang.toLowerCase().startsWith(appLanguage.split('-')[0].toLowerCase()));
+}
+
+function loadSpeechVoices() {
+  const synth = window.speechSynthesis;
+  const current = synth.getVoices();
+  if (current.length) return Promise.resolve(current);
+  return new Promise(resolve => {
+    let settled = false;
+    const finish = () => {
+      if (settled) return;
+      settled = true;
+      synth.removeEventListener?.('voiceschanged', finish);
+      resolve(synth.getVoices());
+    };
+    synth.addEventListener?.('voiceschanged', finish, { once: true });
+    setTimeout(finish, 1400);
+  });
 }
 
 const CHEVRON_LEFT_SVG = `<svg class="w-4 h-4 text-slate-400 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>`;
@@ -1051,7 +1488,7 @@ function drugHistoryCard(item, idx = 0) {
   const badgeCls = expired
     ? 'bg-red-100 text-red-700'
     : (licensed ? 'bg-emerald-100 text-emerald-700' : 'bg-red-100 text-red-700');
-  const badgeTxt = expired ? 'منتهي الصلاحية' : (licensed ? 'مرخص' : 'غير مسجل');
+  const badgeTxt = localizedDrugStatus(expired, licensed);
   const priceTxt = item.price ? ` • ${item.price} ${item.currency || 'ج.م'}` : '';
   const thumbHtml = item.thumb
     ? `<img src="${item.thumb}" alt="${escapeHtml(item.name)}" class="w-12 h-12 rounded-2xl object-cover shrink-0 border border-sky-200 dark:border-slate-700 shadow-sm">`
@@ -1060,7 +1497,7 @@ function drugHistoryCard(item, idx = 0) {
   return `<button onclick="openStoredResult(${idx})" class="stagger-item btn-press active:scale-95 w-full text-right flex items-center gap-3 bg-white rounded-3xl p-3.5 border border-slate-100 shadow-sm hover:shadow-md" style="--i:${idx}">
     ${thumbHtml}
     <span class="flex-1 min-w-0">
-      <b class="block truncate text-sm">${escapeHtml(item.name)}</b>
+      <b class="drug-display-name block truncate text-sm">${escapeHtml(displayDrugName(item))}</b>
       <span class="text-xs text-slate-500 block truncate mt-0.5">${escapeHtml(item.form || '')}${escapeHtml(priceTxt)}${item.scanned_at ? ' • ' + escapeHtml(item.scanned_at) : ''}</span>
       <span class="inline-block mt-1 text-[10px] font-bold px-2 py-0.5 rounded-full ${badgeCls}">${badgeTxt}</span>
     </span>
@@ -1079,7 +1516,7 @@ function medSearchCard(m, idx = 0) {
   return `<button onclick="analyzeSelected('${encoded}')" class="stagger-item btn-press active:scale-95 w-full text-right flex items-center gap-3 bg-white rounded-2xl p-3.5 border border-slate-100 shadow-sm" style="--i:${idx}">
     ${medFormIcon(`${m.form || ''} ${m.trade_name || ''} ${name}`, 'sky')}
     <span class="flex-1 min-w-0">
-      <b class="block truncate text-sm">${escapeHtml(name)}</b>
+      <b class="drug-display-name block truncate text-sm">${escapeHtml(name)}</b>
       <span class="text-xs text-slate-500 block truncate">${escapeHtml(sub + (m.active_ingredient || ''))}</span>
       <span class="inline-block mt-1 text-[10.5px] font-bold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-full">${m.price ? escapeHtml(m.price + ' ' + (m.currency || 'ج.م')) : 'مسجل بمصر'}</span>
     </span>
@@ -1109,6 +1546,44 @@ function onSearch(v) {
       : `<div class="rounded-2xl bg-white border border-slate-100 p-4 text-xs text-slate-500 text-center">لم يُعثر على الدواء في البحث. جرّب الاسم الإنجليزي أو تصوير العلبة.</div>`;
     L();
   }, 220);
+}
+
+function startMedicineVoiceSearch() {
+  const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
+  if (!SpeechRec) {
+    toast('البحث الصوتي غير مدعوم في هذا المتصفح. جرّب Chrome أو Edge.');
+    return;
+  }
+  try {
+    const recognition = new SpeechRec();
+    recognition.lang = speechLanguageCode();
+    recognition.continuous = false;
+    recognition.interimResults = false;
+    recognition.maxAlternatives = 1;
+    const button = $('medicineVoiceBtn');
+    button.classList.add('mic-recording');
+    button.innerHTML = '<i data-lucide="mic-off" class="w-4 h-4"></i><span>إيقاف</span>';
+    L();
+    recognition.onresult = event => {
+      const transcript = (event.results?.[0]?.[0]?.transcript || '').trim();
+      if (!transcript) return;
+      $('searchInput').value = transcript;
+      onSearch(transcript);
+      $('searchInput').focus();
+    };
+    recognition.onerror = event => {
+      if (event.error === 'not-allowed' || event.error === 'service-not-allowed') toast('اسمح للمتصفح باستخدام الميكروفون ثم جرّب تاني.');
+      else if (event.error !== 'no-speech' && event.error !== 'aborted') toast('ما قدرتش أسمع اسم الدواء بوضوح. حاول تاني.');
+    };
+    recognition.onend = () => {
+      button.classList.remove('mic-recording');
+      button.innerHTML = '<i data-lucide="mic" class="w-4 h-4"></i><span id="medicineVoiceBtnText">تسجيل</span>';
+      L();
+    };
+    recognition.start();
+  } catch (error) {
+    toast('تعذر بدء البحث الصوتي. جرّب تاني أو اكتب اسم الدواء.');
+  }
 }
 
 function analyzeSelected(encoded) {
@@ -1367,7 +1842,7 @@ async function runAnalysis(payload, loadingText) {
   $('loading').classList.add('on');
   try {
     const thumb = payload.thumb || '';
-    const apiPayload = { ...payload };
+    const apiPayload = { ...payload, language: appLanguage };
     delete apiPayload.thumb;
     let data;
     try {
@@ -1521,12 +1996,12 @@ function renderResult(d) {
 
   $('result').innerHTML = `
     <div class="flex items-center justify-between mb-4">
-      <button class="btn-press active:scale-95 w-10 h-10 rounded-full bg-white shadow flex items-center justify-center" onclick="show('home')" aria-label="رجوع">
-        <i data-lucide="arrow-right"></i>
+      <button class="btn-press active:scale-95 h-10 min-w-[72px] px-2.5 rounded-full bg-white shadow flex items-center justify-center gap-1.5 text-[10px] font-bold text-slate-700 whitespace-nowrap" onclick="show('home')" aria-label="رجوع" title="رجوع">
+        <i data-lucide="arrow-right" class="w-4 h-4"></i><span>رجوع</span>
       </button>
       <b>نتيجة فحص الدواء</b>
-      <button class="btn-press active:scale-95 w-10 h-10 rounded-full bg-white shadow flex items-center justify-center text-sky-700" onclick="openScanner('box')" aria-label="فحص دواء آخر">
-        <i data-lucide="camera" class="w-4 h-4"></i>
+      <button class="btn-press active:scale-95 h-10 min-w-[102px] px-2.5 rounded-full bg-white shadow flex items-center justify-center gap-1.5 text-[10px] font-bold text-sky-700 whitespace-nowrap" onclick="openScanner('box')" aria-label="فحص دواء آخر" title="فحص دواء آخر">
+        <i data-lucide="camera" class="w-4 h-4"></i><span>دواء آخر</span>
       </button>
     </div>
 
@@ -1536,13 +2011,16 @@ function renderResult(d) {
     <div class="stagger-item mt-4 grid grid-cols-5 gap-3" style="--i:2">
       <div class="col-span-3 bg-white rounded-2xl p-3.5 border border-sky-100">
         <span class="w-9 h-9 rounded-xl bg-sky-100 text-sky-600 flex items-center justify-center mb-2"><i data-lucide="pill" class="w-5 h-5"></i></span>
-        <b class="text-sm leading-5 block">${escapeHtml(d.name)}</b>
+        <b class="drug-display-name text-sm leading-5 block">${escapeHtml(d.name)}</b>
         ${d.trade_name && d.trade_name !== d.name ? `<span class="text-[11px] text-slate-400 block" dir="ltr">${escapeHtml(d.trade_name)}</span>` : ''}
         <span class="text-xs text-slate-500 block mt-0.5">${escapeHtml(d.form || '')}</span>
         ${priceCompanyHtml}
       </div>
       ${packageDetails}
     </div>
+    <button type="button" onclick="toggleFavoriteCurrentDrug()" class="btn-press mt-3 w-full rounded-2xl border border-amber-200 bg-amber-50 text-amber-800 font-bold py-3 text-sm flex items-center justify-center gap-2">
+      <i data-lucide="${isFavorite(currentDrug || d) ? 'star-off' : 'star'}" class="w-4 h-4"></i>${isFavorite(currentDrug || d) ? 'إزالة من المفضلة' : 'إضافة للمفضلة'}
+    </button>
 
     ${safetyStrip(d)}
     ${concentrationsSection(d)}
@@ -1551,6 +2029,11 @@ function renderResult(d) {
       <div class="flex items-center gap-2 text-sky-800 font-extrabold mb-1 text-sm"><i data-lucide="flask-conical" class="w-4 h-4"></i>المادة الفعالة</div>
       <p class="text-sm text-sky-900 font-bold" dir="auto">${escapeHtml(d.active)}</p>
     </div>
+    <section class="mt-3 rounded-2xl border border-teal-100 bg-white p-3.5 shadow-sm">
+      <button type="button" onclick="loadSameIngredientAlternatives()" class="w-full rounded-xl bg-teal-50 text-teal-800 font-extrabold py-3 flex items-center justify-center gap-2"><i data-lucide="git-compare-arrows" class="w-4 h-4"></i>عرض بدائل بنفس المادة الفعالة</button>
+      <div id="sameIngredientAlternatives" class="mt-2 space-y-2"></div>
+      <p class="mt-2 text-[10px] leading-4 text-slate-500">البدائل المعروضة للمقارنة فقط؛ اسأل الصيدلي قبل استبدال الدواء، لأن التركيز والشكل الدوائي مهمان.</p>
+    </section>
 
     <div class="stagger-item mt-3 rounded-2xl p-4 bg-white border border-sky-100" style="--i:6">
       <div class="font-extrabold mb-2.5 flex items-center gap-2 text-sm text-emerald-700"><i data-lucide="sparkles" class="w-4 h-4"></i>فوائد الدواء</div>
@@ -1582,6 +2065,9 @@ function renderResult(d) {
       <button onclick="locateAndFindPlaces('pharmacy', true)" class="btn-press active:scale-95 w-full bg-sky-600 hover:bg-sky-700 text-white font-extrabold rounded-2xl py-4 px-3 flex items-center justify-center gap-2 shadow-lg text-sm">
         <i data-lucide="map-pinned" class="w-5 h-5 shrink-0"></i>إرسال موقعي والبحث عن أقرب صيدلية
       </button>
+      <button onclick="shareCurrentDrug()" class="btn-press active:scale-95 w-full bg-white text-sky-700 border border-sky-200 font-extrabold rounded-2xl py-3.5 flex items-center justify-center gap-2 text-sm shadow-sm">
+        <i data-lucide="share-2" class="w-5 h-5"></i>مشاركة نتيجة فحص الدواء
+      </button>
     </div>
   `;
   L();
@@ -1596,7 +2082,7 @@ async function runPrescriptionAnalysis(payload) {
     const data = await apiFetch('/api/analyze-prescription', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(payload)
+      body: JSON.stringify({ ...payload, language: appLanguage })
     });
     lastPrescription = data;
     renderPrescriptionResult(data);
@@ -1627,7 +2113,7 @@ function renderPrescriptionResult(data) {
       <div class="stagger-item bg-white rounded-2xl p-4 border border-sky-100 shadow-sm space-y-2" style="--i:${i}">
         <div class="flex items-start justify-between gap-2">
           <div class="min-w-0">
-            <b class="text-sm block">${escapeHtml(m.arabic_name || m.medicine_name)}</b>
+            <b class="drug-display-name text-sm block">${escapeHtml(m.arabic_name || m.medicine_name)}</b>
             <span class="text-xs text-slate-400 block" dir="ltr">${escapeHtml(m.medicine_name)} ${m.concentration ? '• ' + escapeHtml(m.concentration) : ''}</span>
             <span class="text-[11px] text-slate-500 block">المكتوب في الروشتة: "${escapeHtml(m.raw_text)}"</span>
           </div>
@@ -1651,6 +2137,9 @@ function renderPrescriptionResult(data) {
     <button onclick="askFahmanAboutPrescription()" class="btn-press active:scale-95 w-full bg-white text-sky-800 border border-slate-200 font-extrabold rounded-2xl py-3.5 flex items-center justify-center gap-2 text-sm">
       <i data-lucide="stethoscope" class="w-5 h-5 text-sky-600"></i>اسأل د / فهمان عن أدوية الروشتة
     </button>
+    <button onclick="shareVisibleResult('prescriptionResult', 'نتيجة قراءة الروشتة')" class="btn-press active:scale-95 w-full bg-white text-sky-700 border border-sky-200 font-extrabold rounded-2xl py-3.5 flex items-center justify-center gap-2 text-sm">
+      <i data-lucide="share-2" class="w-5 h-5"></i>مشاركة نتيجة الروشتة
+    </button>
   `;
   L();
 }
@@ -1658,10 +2147,22 @@ function renderPrescriptionResult(data) {
 /* ================= قراءة التحاليل وأشعة العظام (/api/analyze-medical) ================= */
 function setMedicalScanType(t) {
   medicalScanType = t;
-  const map = { auto: 'medTypeAuto', lab: 'medTypeLab', xray: 'medTypeXray' };
-  Object.entries(map).forEach(([k, id]) => {
-    $(id).className = `btn-press py-2.5 rounded-xl ${k === t ? 'bg-sky-600 text-white' : 'bg-slate-100 text-slate-600'}`;
+  ['lab','xray'].forEach(type => {
+    const button = $(`medType${type === 'lab' ? 'Lab' : 'Xray'}`);
+    button.classList.toggle('border-sky-400', t === type);
+    button.classList.toggle('ring-2', t === type);
+    button.classList.toggle('ring-sky-100', t === type);
+    button.classList.toggle('bg-sky-50', t === type);
+    button.classList.toggle('border-slate-200', t !== type);
+    button.classList.toggle('bg-white', t !== type);
+    button.classList.toggle('text-sky-900', t === type);
+    button.classList.toggle('text-slate-700', t !== type);
   });
+  const auto = $('medTypeAuto');
+  auto.classList.toggle('bg-sky-600', t === 'auto');
+  auto.classList.toggle('text-white', t === 'auto');
+  auto.classList.toggle('bg-sky-50', t !== 'auto');
+  auto.classList.toggle('text-sky-800', t !== 'auto');
 }
 
 async function runMedicalImageAnalysis(payload) {
@@ -1672,7 +2173,7 @@ async function runMedicalImageAnalysis(payload) {
     const data = await apiFetch('/api/analyze-medical', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(payload)
+      body: JSON.stringify({ ...payload, language: appLanguage })
     });
     renderMedicalScanResult(data);
     show('medical-scan');
@@ -1729,11 +2230,81 @@ function renderMedicalScanResult(data) {
     <button onclick="locateAndFindPlaces('lab', true)" class="btn-press active:scale-95 w-full bg-sky-600 text-white font-extrabold rounded-2xl py-3.5 flex items-center justify-center gap-2 text-sm shadow">
       <i data-lucide="map-pin" class="w-5 h-5"></i>البحث عن أقرب معمل تحاليل (GPS)
     </button>
+    <button onclick="shareVisibleResult('medicalScanResult', 'نتيجة الفحص الطبي')" class="btn-press active:scale-95 w-full bg-white text-sky-700 border border-sky-200 font-extrabold rounded-2xl py-3.5 flex items-center justify-center gap-2 text-sm">
+      <i data-lucide="share-2" class="w-5 h-5"></i>مشاركة نتيجة الفحص الطبي
+    </button>
   `;
   L();
 }
 
 /* ================= السجل ومنبه الجرعات ================= */
+function buildHistoryShareText() {
+  const rows = scanHistory.map((item, i) => `${i + 1}) ${displayDrugName(item)}${item.active || item.active_ingredient ? `\n${appLanguage === 'en' ? 'Active ingredient' : 'المادة الفعالة'}: ${item.active || item.active_ingredient}` : ''}${item.form ? `\n${appLanguage === 'en' ? 'Form' : 'الشكل'}: ${item.form}` : ''}${item.scanned_at ? `\n${appLanguage === 'en' ? 'Scanned' : 'تاريخ الفحص'}: ${item.scanned_at}` : ''}`);
+  return `سجل فحوصات الأدوية - Med Scan\n\n${rows.join('\n\n')}\n\nهذا ملخص للمراجعة مع الطبيب أو الصيدلي، وليس تشخيصًا طبيًا.`;
+}
+
+async function shareText(title, text) {
+  const content = String(text || '').trim();
+  if (!content) { toast('مفيش محتوى لمشاركته'); return; }
+  const preview = content.length > 550 ? `${content.slice(0, 550)}\n… (باقي المحتوى سيظهر في قائمة المشاركة)` : content;
+  if (!window.confirm(`راجع المحتوى قبل مشاركته:\n\n${preview}\n\nهل تريد فتح قائمة المشاركة؟`)) return;
+  try {
+    if (navigator.share) {
+      await navigator.share({ title, text: content });
+      return;
+    }
+  } catch (err) {
+    if (err?.name === 'AbortError') return;
+    console.warn('Web Share unavailable:', err);
+  }
+  try {
+    if (navigator.clipboard?.writeText) await navigator.clipboard.writeText(content);
+    else {
+      const area = document.createElement('textarea');
+      area.value = content; area.style.position = 'fixed'; area.style.opacity = '0';
+      document.body.appendChild(area); area.select();
+      const copied = document.execCommand('copy'); area.remove();
+      if (!copied) throw new Error('Clipboard copy failed');
+    }
+    toast('اتنسخ النص؛ افتح واتساب أو أي تطبيق والصقه');
+  } catch {
+    window.prompt('انسخ النص التالي وشاركه بنفسك:', content);
+  }
+}
+
+function shareCurrentDrug() {
+  if (!currentDrug) { toast('افحص دواء الأول عشان تشارك النتيجة'); return; }
+  const d = currentDrug;
+  const text = [
+    `نتيجة فحص دواء - Med Scan`, `الاسم: ${d.name || 'غير محدد'}`,
+    d.active || d.active_ingredient ? `المادة الفعالة: ${d.active || d.active_ingredient}` : '',
+    d.form ? `الشكل: ${d.form}` : '', d.company ? `الشركة: ${d.company}` : '',
+    d.price ? `السعر المسجل: ${d.price} ${d.currency || 'ج.م'}` : '',
+    d.expiry_date || d.exp ? `الصلاحية: ${d.expiry_date || d.exp}` : '',
+    `\nراجع المعلومات مع الطبيب أو الصيدلي؛ نتيجة التطبيق لا تغني عن الاستشارة الطبية.`
+  ].filter(Boolean).join('\n');
+  shareText('نتيجة فحص الدواء', text);
+}
+
+function shareHistory() {
+  if (!scanHistory.length) { toast('السجل فارغ، مفيش حاجة لمشاركتها'); return; }
+  shareText('سجل فحوصات الأدوية', buildHistoryShareText());
+}
+
+function shareDoctorReport() {
+  const root = $('doctorReportContent');
+  if (!root?.innerText.trim()) { toast('جهز التقرير الأول'); return; }
+  shareText('ملخص دوائي للطبيب - Med Scan', root.innerText);
+}
+
+function shareVisibleResult(elementId, title) {
+  const root = $(elementId);
+  if (!root?.innerText.trim()) { toast('مفيش نتيجة جاهزة للمشاركة'); return; }
+  const copy = root.cloneNode(true);
+  copy.querySelectorAll('button, input, textarea').forEach(el => el.remove());
+  shareText(title, `${title} - Med Scan\n\n${copy.innerText}\n\nللمراجعة مع الطبيب المختص.`);
+}
+
 function saveToHistory(item) {
   scanHistory = [item, ...scanHistory.filter(x => x.name !== item.name || x.batch !== item.batch)].slice(0, 25);
   localStorage.setItem('midscan_history', JSON.stringify(scanHistory));
@@ -1760,6 +2331,7 @@ function renderRecent() {
 }
 
 function renderHistoryAndReminders() {
+  renderExpiryItems();
   const rBox = $('remindersList');
   if (!reminders.length) {
     rBox.innerHTML = `<div class="rounded-2xl bg-white border border-slate-100 p-3.5 text-xs text-slate-500 text-center">لا توجد منبهات جرعات نشطة حالياً.</div>`;
@@ -1767,11 +2339,14 @@ function renderHistoryAndReminders() {
     rBox.innerHTML = reminders.map((r, i) => `
       <div class="bg-white rounded-2xl p-3.5 border border-sky-100 flex items-center justify-between gap-3">
         <div class="min-w-0">
-          <b class="block text-sm truncate">${escapeHtml(r.drug)}</b>
+          <b data-preserve-language class="block text-sm truncate">${escapeHtml(r.drug)}</b>
           <span class="text-xs text-sky-700 font-bold">الساعة ${escapeHtml(r.time)} • كل ${escapeHtml(r.everyHours)} ساعة</span>
         </div>
-        <button onclick="deleteReminder(${i})" class="btn-press w-9 h-9 rounded-xl bg-red-50 text-red-600 flex items-center justify-center shrink-0" aria-label="حذف المنبه">
-          <i data-lucide="trash-2" class="w-4 h-4"></i>
+        <button onclick="deleteReminder(${i})" class="btn-press min-w-[64px] h-9 px-2 rounded-xl bg-red-50 text-red-600 flex items-center justify-center gap-1 shrink-0 text-[10px] font-bold" aria-label="حذف المنبه" title="حذف المنبه">
+          <i data-lucide="trash-2" class="w-4 h-4"></i><span>حذف</span>
+        </button>
+        <button onclick="recordDose(${i})" class="btn-press min-w-[70px] h-9 px-2 rounded-xl bg-emerald-50 text-emerald-700 flex items-center justify-center gap-1 shrink-0 text-[10px] font-bold" aria-label="سجل الجرعة" title="سجل الجرعة">
+          <i data-lucide="circle-check" class="w-4 h-4"></i><span>سجّل</span>
         </button>
       </div>`).join('');
   }
@@ -1780,10 +2355,209 @@ function renderHistoryAndReminders() {
   hBox.innerHTML = scanHistory.length
     ? scanHistory.map((item, idx) => drugHistoryCard(item, idx)).join('')
     : `<div class="rounded-2xl bg-white border border-slate-100 p-5 text-xs text-slate-500 text-center">سجل الفحوصات فارغ.</div>`;
+  const fBox = $('favoritesList');
+  if (fBox) fBox.innerHTML = favoriteMedicines.length
+    ? favoriteMedicines.map((item, idx) => `<div class="flex items-center gap-2"><div class="flex-1 min-w-0">${drugHistoryCard(item, idx)}</div><button onclick="removeFavorite(${idx})" class="shrink-0 rounded-xl bg-amber-50 text-amber-700 p-2" aria-label="إزالة من المفضلة"><i data-lucide="star-off" class="w-4 h-4"></i></button></div>`).join('')
+    : `<div class="rounded-2xl bg-white border border-slate-100 p-4 text-xs text-slate-500 text-center">لا توجد أدوية مفضلة بعد. أضف دواءً من صفحة النتيجة.</div>`;
   L();
 }
 
+function recordDose(reminderIndex) {
+  const reminder = reminders[reminderIndex];
+  if (!reminder) return;
+  doseLog.unshift({ drug: reminder.drug, takenAt: new Date().toISOString() });
+  doseLog = doseLog.slice(0, 200);
+  localStorage.setItem('midscan_dose_log', JSON.stringify(doseLog));
+  renderHistoryAndReminders();
+  toast(`اتسجلت جرعة ${reminder.drug}`);
+}
+
+function renderDoseLog() {
+  const box = $('doseLogList');
+  if (!box) return;
+  box.innerHTML = doseLog.length ? doseLog.map((entry, index) => {
+    const date = new Date(entry.takenAt);
+    const when = Number.isNaN(date.getTime()) ? entry.takenAt : date.toLocaleString(appLanguage, { dateStyle: 'medium', timeStyle: 'short' });
+    return `<article class="flex items-center gap-3 rounded-2xl border border-slate-100 bg-white p-3.5"><span class="w-10 h-10 rounded-xl bg-emerald-50 text-emerald-700 flex items-center justify-center shrink-0"><i data-lucide="check" class="w-5 h-5"></i></span><div class="flex-1 min-w-0"><b data-preserve-language class="block text-sm truncate">${escapeHtml(entry.drug)}</b><span class="text-xs text-slate-500">${escapeHtml(when)}</span></div><button onclick="removeDoseLogEntry(${index})" class="text-slate-400 p-2" aria-label="حذف السجل"><i data-lucide="trash-2" class="w-4 h-4"></i></button></article>`;
+  }).join('') : `<div class="rounded-2xl border border-dashed border-slate-300 bg-white p-5 text-center text-sm text-slate-500">لسه مفيش جرعات متسجلة. استخدم زر «سجّل» بجانب منبّه الدواء.</div>`;
+  L();
+  scheduleUiTranslation();
+}
+
+function removeDoseLogEntry(index) {
+  doseLog.splice(index, 1);
+  localStorage.setItem('midscan_dose_log', JSON.stringify(doseLog));
+  renderDoseLog();
+}
+
+function isFavorite(item) {
+  const key = item?.barcode || item?.trade_name || item?.name;
+  return !!key && favoriteMedicines.some(x => (x.barcode || x.trade_name || x.name) === key);
+}
+function toggleFavoriteCurrentDrug() {
+  const item = currentDrug;
+  if (!item) return;
+  if (isFavorite(item)) favoriteMedicines = favoriteMedicines.filter(x => (x.barcode || x.trade_name || x.name) !== (item.barcode || item.trade_name || item.name));
+  else favoriteMedicines = [{...item}, ...favoriteMedicines].slice(0, 100);
+  localStorage.setItem('midscan_favorites', JSON.stringify(favoriteMedicines));
+  renderResult(item);
+  toast(isFavorite(item) ? 'تمت الإضافة للمفضلة' : 'تمت الإزالة من المفضلة');
+}
+function removeFavorite(index) {
+  favoriteMedicines.splice(index, 1);
+  localStorage.setItem('midscan_favorites', JSON.stringify(favoriteMedicines));
+  renderHistoryAndReminders();
+}
+async function loadSameIngredientAlternatives() {
+  const box = $('sameIngredientAlternatives');
+  const active = currentDrug?.active || currentDrug?.active_ingredient || '';
+  if (!box || !active) { toast('لم تُعرف المادة الفعالة لهذا الدواء'); return; }
+  box.innerHTML = `<p class="text-xs text-slate-500 text-center py-2">جارٍ البحث في قاعدة الأدوية...</p>`;
+  try {
+    const response = await apiFetch('/api/medicines?q=' + encodeURIComponent(active));
+    const norm = value => normalizeAr(String(value || '')).replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
+    const wanted = norm(active);
+    const matches = (response.items || []).filter(item => norm(item.active_ingredient) === wanted && norm(item.trade_name) !== norm(currentDrug?.trade_name || currentDrug?.name)).slice(0, 8);
+    box.innerHTML = matches.length ? matches.map(item => `<article class="rounded-xl border border-slate-100 bg-slate-50 p-3"><div class="flex justify-between gap-2"><b class="drug-display-name text-sm">${escapeHtml(medDisplayName(item))}</b><b class="text-xs text-emerald-700">${item.price ? escapeHtml(item.price + ' ' + (item.currency || 'ج.م')) : 'السعر غير متاح'}</b></div><p class="text-[11px] text-slate-500 mt-1">${escapeHtml(item.active_ingredient)}${item.form ? ' • ' + escapeHtml(item.form) : ''}</p></article>`).join('') : `<p class="text-xs text-slate-500 text-center py-2">لم نجد بدائل مطابقة للمادة في قاعدة البيانات.</p>`;
+    scheduleUiTranslation();
+  } catch (err) {
+    box.innerHTML = `<p class="text-xs text-red-600 text-center py-2">تعذر تحميل البدائل. تأكد أن الخادم يعمل.</p>`;
+  }
+}
+async function copyChatReply(index) {
+  const text = chatHistory[index]?.text;
+  if (!text) return;
+  try { await navigator.clipboard.writeText(text.replace(/\*\*/g, '')); toast('تم نسخ الرد'); }
+  catch { toast('تعذر النسخ؛ اضغط مطولاً على الرد لنسخه'); }
+}
+
+function openDoctorReport() {
+  const createdAt = new Date().toLocaleString('ar-EG', { dateStyle: 'long', timeStyle: 'short' });
+  const today = new Date();
+  const todayValue = `${today.getFullYear()}-${String(today.getMonth() + 1).padStart(2, '0')}-${String(today.getDate()).padStart(2, '0')}`;
+  const visitDate = $('doctorVisitDate')?.value || localStorage.getItem('midscan_report_visit_date') || todayValue;
+  const visitNotes = $('doctorNotes')?.value || localStorage.getItem('midscan_report_notes') || '';
+  const cleanValue = value => {
+    const text = String(value ?? '').trim();
+    if (!text || text === '-' || text.startsWith('غير واضح') || text.startsWith('غير متوفر')) return '';
+    return text;
+  };
+  const medicineCards = scanHistory.length
+    ? scanHistory.map((item, index) => {
+        const fields = [
+          ['المادة الفعالة', item.active || item.active_ingredient],
+          ['الشكل', item.form],
+          ['الشركة', item.company],
+          ['الباركود', item.barcode],
+          ['رقم التشغيلة', item.batch_number || item.batch],
+          ['الصلاحية', item.expiry_date || item.exp]
+        ].map(([label, value]) => [label, cleanValue(value)]).filter(([, value]) => value);
+        return `<article class="report-print-card rounded-2xl border border-sky-100 bg-sky-50/60 p-4">
+          <div class="flex items-start justify-between gap-3 mb-2"><div><span class="text-[10px] text-slate-500">${index + 1}</span><h3 class="drug-display-name text-base font-extrabold text-slate-800">${escapeHtml(displayDrugName(item))}</h3></div><span class="text-[10px] text-slate-500">${escapeHtml(item.scanned_at || '')}</span></div>
+          ${fields.length ? `<dl class="grid grid-cols-2 gap-x-3 gap-y-2 text-xs">${fields.map(([label, value]) => `<div><dt class="text-slate-500">${label}</dt><dd class="font-bold text-slate-800 break-words">${escapeHtml(value)}</dd></div>`).join('')}</dl>` : '<p class="text-xs text-slate-500">لا توجد تفاصيل إضافية محفوظة لهذا الدواء.</p>'}
+        </article>`;
+      }).join('')
+    : '<div class="rounded-2xl border border-dashed border-slate-300 p-4 text-sm text-slate-500 text-center">لا توجد أدوية في سجل الفحوصات.</div>';
+
+  const reminderCards = reminders.length
+    ? reminders.map(item => `<li class="flex justify-between gap-3 border-b border-slate-100 py-2 last:border-0"><span class="font-bold">${escapeHtml(item.drug || '')}</span><span class="text-slate-600">${escapeHtml(item.time || '')} • كل ${escapeHtml(item.everyHours || '')} ساعة</span></li>`).join('')
+    : '<li class="text-slate-500">لا توجد تذكيرات محفوظة.</li>';
+  const expiryCards = expiryItems.length
+    ? expiryItems.map(item => `<li class="flex justify-between gap-3 border-b border-slate-100 py-2 last:border-0"><span data-preserve-language class="font-bold">${escapeHtml(item.name || '')}</span><span class="text-slate-600">تاريخ الانتهاء: ${escapeHtml(item.date || '')}</span></li>`).join('')
+    : '<li class="text-slate-500">لا توجد تواريخ صلاحية مضافة للمتابعة.</li>';
+
+  $('doctorReportContent').innerHTML = `
+    <div class="rounded-3xl border border-sky-100 bg-white p-5 shadow-sm space-y-5">
+      <header class="flex items-center justify-between gap-3 border-b border-slate-100 pb-4">
+        <div><p class="text-xs font-bold text-sky-700">Med Scan</p><h1 class="text-2xl font-extrabold text-slate-900 mt-1">ملخص دوائي للطبيب</h1><p class="text-xs text-slate-500 mt-1">تاريخ إعداد التقرير: ${escapeHtml(createdAt)}</p></div>
+        <span class="w-12 h-12 rounded-2xl bg-sky-50 text-sky-600 flex items-center justify-center shrink-0"><i data-lucide="file-heart" class="w-6 h-6"></i></span>
+      </header>
+      <div class="grid grid-cols-3 gap-2 text-center">
+        <div class="rounded-xl bg-sky-50 p-3"><b class="block text-xl text-sky-700">${scanHistory.length}</b><span class="text-[10px] text-slate-600">أدوية مفحوصة</span></div>
+        <div class="rounded-xl bg-emerald-50 p-3"><b class="block text-xl text-emerald-700">${reminders.length}</b><span class="text-[10px] text-slate-600">تذكيرات محفوظة</span></div>
+        <div class="rounded-xl bg-amber-50 p-3"><b class="block text-xl text-amber-700">${expiryItems.length}</b><span class="text-[10px] text-slate-600">تواريخ متابعة</span></div>
+      </div>
+      <section class="rounded-2xl border border-slate-100 p-4"><h2 class="font-extrabold text-sm mb-2 text-slate-800">بيانات الزيارة</h2><p class="text-xs"><b>التاريخ:</b> ${escapeHtml(visitDate || 'غير محدد')}</p><p class="text-xs font-bold mt-3 mb-1">ملاحظات أو أسئلة للطبيبة</p><p class="text-xs leading-5 whitespace-pre-wrap text-slate-700">${escapeHtml(visitNotes || 'لا توجد ملاحظات مكتوبة.')}</p></section>
+      <section class="space-y-2.5"><h2 class="font-extrabold text-sm text-slate-800">الأدوية في سجل الفحوصات</h2><div class="space-y-2.5">${medicineCards}</div></section>
+      <section class="rounded-2xl border border-slate-100 p-4"><h2 class="font-extrabold text-sm mb-2 text-slate-800">التذكيرات المحفوظة</h2><ul class="text-xs">${reminderCards}</ul></section>
+      <section class="rounded-2xl border border-slate-100 p-4"><h2 class="font-extrabold text-sm mb-2 text-slate-800">تواريخ الصلاحية المدخلة</h2><ul class="text-xs">${expiryCards}</ul></section>
+      <p class="rounded-xl bg-amber-50 border border-amber-100 p-3 text-[11px] leading-5 text-amber-900">هذا ملخص من البيانات المحفوظة في التطبيق. راجع أسماء الأدوية والتواريخ مع الطبيبة قبل الاعتماد عليها.</p>
+    </div>`;
+  $('doctorVisitDate').value = visitDate;
+  $('doctorNotes').value = visitNotes;
+  show('doctor-report');
+  L();
+}
+
+function saveDoctorReportDetails() {
+  localStorage.setItem('midscan_report_visit_date', $('doctorVisitDate').value || '');
+  localStorage.setItem('midscan_report_notes', $('doctorNotes').value.trim());
+  openDoctorReport();
+  toast('تم حفظ بيانات التقرير');
+}
+
+function printDoctorReport() {
+  saveDoctorReportDetails();
+  window.print();
+}
+
+function renderExpiryItems() {
+  const box = $('expiryList');
+  if (!box) return;
+  if (!expiryItems.length) {
+    box.innerHTML = `<div class="rounded-2xl bg-white border border-slate-100 p-3.5 text-xs text-slate-500 text-center">لسه مفيش أدوية مضافة للمتابعة.</div>`;
+    return;
+  }
+  const today = new Date();
+  today.setHours(0, 0, 0, 0);
+  box.innerHTML = expiryItems.map((item, i) => {
+    const expiry = new Date(`${item.date}T00:00:00`);
+    const daysLeft = Math.ceil((expiry - today) / 86400000);
+    let label, colors;
+    if (!Number.isFinite(expiry.getTime())) {
+      label = 'تاريخ غير صالح'; colors = 'bg-slate-100 text-slate-600';
+    } else if (daysLeft < 0) {
+      label = 'انتهت الصلاحية'; colors = 'bg-red-100 text-red-700';
+    } else if (daysLeft <= 30) {
+      label = daysLeft === 0 ? 'تنتهي اليوم' : `تنتهي خلال ${daysLeft} يوم`;
+      colors = 'bg-amber-100 text-amber-800';
+    } else {
+      label = 'الصلاحية سارية'; colors = 'bg-emerald-100 text-emerald-700';
+    }
+    return `<div class="bg-white rounded-2xl p-3.5 border border-sky-100 flex items-center justify-between gap-3">
+      <div class="min-w-0"><b data-preserve-language class="block text-sm truncate">${escapeHtml(item.name)}</b>
+      <span class="text-xs text-slate-500">ينتهي: ${escapeHtml(item.date)}</span>
+      <span class="inline-block mt-1 rounded-full px-2 py-1 text-[11px] font-bold ${colors}">${label}</span></div>
+      <button onclick="deleteExpiryItem(${i})" class="btn-press min-w-[64px] h-9 px-2 rounded-xl bg-red-50 text-red-600 flex items-center justify-center gap-1 shrink-0 text-[10px] font-bold" aria-label="حذف من متابعة الصلاحية" title="حذف من المتابعة"><i data-lucide="trash-2" class="w-4 h-4"></i><span>حذف</span></button>
+    </div>`;
+  }).join('');
+  L();
+}
+
+function addExpiryItem() {
+  const name = $('expiryDrug').value.trim();
+  const date = $('expiryDate').value;
+  if (!name || !date) { toast('اكتب اسم الدواء وتاريخ انتهاء الصلاحية'); return; }
+  const parsed = new Date(`${date}T00:00:00`);
+  if (!Number.isFinite(parsed.getTime())) { toast('التاريخ غير صحيح'); return; }
+  expiryItems.unshift({ name, date, createdAt: Date.now() });
+  expiryItems = expiryItems.slice(0, 100);
+  localStorage.setItem('midscan_expiries', JSON.stringify(expiryItems));
+  $('expiryDrug').value = '';
+  $('expiryDate').value = '';
+  renderExpiryItems();
+  toast('تمت إضافة الدواء لمتابعة الصلاحية');
+}
+
+function deleteExpiryItem(idx) {
+  expiryItems.splice(idx, 1);
+  localStorage.setItem('midscan_expiries', JSON.stringify(expiryItems));
+  renderExpiryItems();
+  toast('تم حذف الدواء من متابعة الصلاحية');
+}
+
 function clearHistory() {
+  if (!window.confirm('هل تريد مسح سجل الفحوصات؟ لن تُحذف منبهات الجرعات أو تواريخ الصلاحية.')) return;
   scanHistory = [];
   localStorage.setItem('midscan_history', '[]');
   renderRecent();
@@ -1798,7 +2572,7 @@ function openReminder(defaultTime = '08:00', defaultHours = 8) {
     <div class="w-12 h-1.5 bg-slate-200 rounded-full mx-auto mb-4"></div>
     <div class="stagger-item flex items-center justify-between mb-3" style="--i:0">
       <b class="text-lg">ضبط منبه الجرعة</b>
-      <button onclick="closeSheet()" class="w-9 h-9 rounded-full bg-slate-100 flex items-center justify-center" aria-label="إغلاق"><i data-lucide="x" class="w-5 h-5"></i></button>
+      <button onclick="closeSheet()" class="min-w-[68px] h-9 px-2 rounded-full bg-slate-100 flex items-center justify-center gap-1 text-[10px] font-bold text-slate-700 whitespace-nowrap" aria-label="إغلاق" title="إغلاق"><i data-lucide="x" class="w-4 h-4"></i><span>إغلاق</span></button>
     </div>
     <p class="stagger-item text-sm font-bold text-sky-800 mb-4" style="--i:1">${escapeHtml(currentDrug.name)}</p>
     <div class="stagger-item" style="--i:2">
@@ -1824,7 +2598,9 @@ async function saveReminder() {
   if (!currentDrug) return;
   const time = $('remTime').value || '08:00';
   const everyHours = +$('remRep').value || 8;
-  reminders.unshift({ drug: currentDrug.name, time, everyHours, createdAt: Date.now() });
+  const reminder = { drug: currentDrug.name, time, everyHours, createdAt: Date.now() };
+  reminder.nextAt = calculateNextDoseAt(reminder, Date.now());
+  reminders.unshift(reminder);
   localStorage.setItem('midscan_reminders', JSON.stringify(reminders));
   if ('Notification' in window && Notification.permission === 'default') {
     try { await Notification.requestPermission(); } catch (e) {}
@@ -1863,17 +2639,23 @@ function renderChat() {
     const isUser = m.role === 'user';
     const isPending = m.pending;
     if (isUser) {
+      const attachment = m.imageData
+        ? (m.imageData.startsWith('data:image/')
+          ? `<img src="${m.imageData}" alt="${escapeHtml(m.attachmentName || 'الصورة المرفقة')}" class="max-w-full max-h-48 rounded-xl mb-2 object-contain">`
+          : `<div class="mb-2 flex items-center gap-2 rounded-xl bg-white/15 px-3 py-2"><i data-lucide="file-text" class="w-5 h-5 shrink-0"></i><span class="min-w-0 truncate text-xs">${escapeHtml(m.attachmentName || 'ملف PDF مرفق')}</span></div>`)
+        : '';
       return `<div class="flex justify-start">
-        <div class="max-w-[85%] rounded-2xl px-4 py-3 text-sm leading-6 bg-sky-600 text-white rounded-br-sm shadow-sm">${formatChatText(m.text)}</div>
+        <div class="max-w-[85%] rounded-2xl px-4 py-3 text-sm leading-6 bg-sky-600 text-white rounded-br-sm shadow-sm">${attachment}${formatChatText(m.text)}</div>
       </div>`;
     }
     const isSpeaking = speakingMsgIdx === idx;
+    const speechLabels = ({'ar-EG':['إيقاف','استمع'],'ar':['إيقاف','استمع'],'en':['Stop','Listen'],'es':['Detener','Escuchar'],'de':['Stopp','Anhören'],'fr':['Arrêter','Écouter'],'it':['Ferma','Ascolta'],'pt':['Parar','Ouvir'],'zh':['停止','收听'],'ja':['停止','聞く'],'ko':['중지','듣기'],'tr':['Durdur','Dinle'],'ru':['Стоп','Слушать'],'hi':['रोकें','सुनें'],'ur':['روکیں','سنیں']})[appLanguage] || ['Stop','Listen'];
     return `<div class="flex justify-end items-end gap-1.5">
-      ${!isPending ? `<button type="button" onclick="speakReply(${idx})" class="btn-press active:scale-95 w-8 h-8 rounded-full border flex items-center justify-center shrink-0 ${isSpeaking ? 'bg-sky-600 text-white border-sky-600' : 'bg-white text-sky-700 border-slate-200 shadow-sm'}" aria-label="قراءة الرد صوتياً" title="${isSpeaking ? 'إيقاف القراءة' : 'استمع للرد'}">
-        <i data-lucide="${isSpeaking ? 'volume-x' : 'volume-2'}" class="w-3.5 h-3.5"></i>
+      ${!isPending ? `<button type="button" onclick="copyChatReply(${idx})" class="btn-press h-8 px-2 rounded-full border bg-white text-slate-600 border-slate-200 shadow-sm flex items-center gap-1 shrink-0 text-[9px] font-bold" aria-label="نسخ الرد" title="نسخ الرد"><i data-lucide="copy" class="w-3.5 h-3.5"></i><span>نسخ</span></button>` : ''}
+      ${!isPending ? `<button type="button" onclick="speakReply(${idx})" class="btn-press active:scale-95 min-w-[58px] h-8 px-1.5 rounded-full border flex items-center justify-center gap-1 shrink-0 text-[9px] font-bold ${isSpeaking ? 'bg-sky-600 text-white border-sky-600' : 'bg-white text-sky-700 border-slate-200 shadow-sm'}" aria-label="${speechLabels[isSpeaking ? 0 : 1]}" title="${speechLabels[isSpeaking ? 0 : 1]}">
+        <i data-lucide="${isSpeaking ? 'volume-x' : 'volume-2'}" class="w-3.5 h-3.5"></i><span>${speechLabels[isSpeaking ? 0 : 1]}</span>
       </button>` : ''}
-      <div class="max-w-[78%] rounded-2xl px-4 py-3 text-sm leading-6 bg-white border border-slate-100 shadow-sm rounded-bl-sm">${formatChatText(m.text)}</div>
-      <img src="doctor.jpg" alt="" class="w-8 h-8 rounded-full object-cover shrink-0 shadow-sm">
+      <div class="max-w-[76%] rounded-2xl px-4 py-3 text-sm leading-6 bg-white border border-slate-100 shadow-sm rounded-bl-sm">${formatChatText(m.text)}</div>
     </div>`;
   }).join('');
   L();
@@ -1883,6 +2665,8 @@ function renderChat() {
 let voiceRecognition = null;
 let isRecordingVoice = false;
 let speakingMsgIdx = -1;
+let speechWatchdog = null;
+let speechRequestId = 0;
 
 function setMicState(recording) {
   isRecordingVoice = recording;
@@ -1891,7 +2675,9 @@ function setMicState(recording) {
   if (!btn) return;
   btn.classList.toggle('mic-recording', recording);
   btn.setAttribute('aria-pressed', String(recording));
-  btn.innerHTML = `<i data-lucide="${recording ? 'mic-off' : 'mic'}" class="w-4 h-4"></i>`;
+  btn.innerHTML = `<i data-lucide="${recording ? 'mic-off' : 'mic'}" class="w-4 h-4"></i><span>${recording ? 'إيقاف' : 'تسجيل'}</span>`;
+  btn.setAttribute('aria-label', recording ? 'إيقاف التسجيل الصوتي' : 'تسجيل رسالة صوتية');
+  btn.title = recording ? 'إيقاف التسجيل الصوتي' : 'تحدث بالصوت (عربي مصري)';
   if (status) status.classList.toggle('hidden', !recording);
   L();
 }
@@ -1909,7 +2695,7 @@ function toggleVoiceInput() {
   }
   try {
     const rec = new SpeechRec();
-    rec.lang = 'ar-EG';
+    rec.lang = speechLanguageCode();
     rec.interimResults = true;
     rec.continuous = false;
     rec.maxAlternatives = 1;
@@ -1950,12 +2736,14 @@ function toggleVoiceInput() {
   }
 }
 
-function speakReply(idx) {
+async function speakReply(idx) {
   if (!('speechSynthesis' in window)) {
-    toast('المتصفح لا يدعم القراءة الصوتية للردود.');
+    toast(appLanguage === 'en' ? 'This browser does not support speech playback.' : 'المتصفح لا يدعم القراءة الصوتية للردود.');
     return;
   }
   if (speakingMsgIdx === idx) {
+    speechRequestId++;
+    clearTimeout(speechWatchdog);
     window.speechSynthesis.cancel();
     speakingMsgIdx = -1;
     renderChat();
@@ -1963,25 +2751,53 @@ function speakReply(idx) {
   }
   const msg = chatHistory[idx];
   if (!msg || !msg.text) return;
+  speechRequestId++;
+  const requestId = speechRequestId;
+  clearTimeout(speechWatchdog);
   window.speechSynthesis.cancel();
 
   const cleanText = msg.text
     .replace(/\*\*/g, '')
     .replace(/[#*_`]/g, '')
     .replace(/[\u{1F300}-\u{1FAFF}]/gu, '');
-  const utter = new SpeechSynthesisUtterance(cleanText);
-  const voices = window.speechSynthesis.getVoices() || [];
-  const arVoice = voices.find(v => v.lang && v.lang.toLowerCase().startsWith('ar-eg'))
-    || voices.find(v => v.lang && v.lang.toLowerCase().startsWith('ar'));
-  if (arVoice) utter.voice = arVoice;
-  utter.lang = (arVoice && arVoice.lang) || 'ar-EG';
-  utter.rate = 1.0;
-
+  if (!cleanText.trim()) return;
+  const voices = await loadSpeechVoices();
+  if (requestId !== speechRequestId) return;
+  const preferredVoice = preferredSpeechVoice(voices);
   speakingMsgIdx = idx;
   renderChat();
-  utter.onend = () => { speakingMsgIdx = -1; renderChat(); };
-  utter.onerror = () => { speakingMsgIdx = -1; renderChat(); };
-  window.speechSynthesis.speak(utter);
+  const finish = (failed = false) => {
+    if (requestId !== speechRequestId) return;
+    clearTimeout(speechWatchdog);
+    speakingMsgIdx = -1;
+    renderChat();
+    if (failed) toast(appLanguage === 'en' ? 'Speech stopped. Check that a voice for this language is available, then try again.' : 'القراءة الصوتية وقفت. تأكد من توفر صوت للغة المختارة وحاول تاني.');
+  };
+  const chunks = cleanText.match(/[\s\S]{1,180}(?:\s|$)|[\s\S]{1,180}/g) || [cleanText];
+  let chunkIndex = 0;
+  const playChunk = () => {
+    if (requestId !== speechRequestId) return;
+    if (chunkIndex >= chunks.length) { finish(false); return; }
+    const utter = new SpeechSynthesisUtterance(chunks[chunkIndex++].trim());
+    if (preferredVoice) utter.voice = preferredVoice;
+    utter.lang = (preferredVoice && preferredVoice.lang) || speechLanguageCode();
+    utter.rate = 0.9;
+    utter.pitch = 1.2;
+    utter.volume = 0.9;
+    utter.onend = playChunk;
+    utter.onerror = () => finish(true);
+    try {
+      window.speechSynthesis.resume();
+      window.speechSynthesis.speak(utter);
+    } catch { finish(true); }
+  };
+  speechWatchdog = setTimeout(() => {
+    if (requestId === speechRequestId) {
+      window.speechSynthesis.cancel();
+      finish(true);
+    }
+  }, Math.min(120000, Math.max(20000, cleanText.length * 110)));
+  playChunk();
 }
 
 function askFahmanAboutCurrent() {
@@ -2007,6 +2823,12 @@ function clearChatContext() {
 }
 
 function clearChat() {
+  speechRequestId++;
+  clearTimeout(speechWatchdog);
+  chatRequestSequence++;
+  activeChatController?.abort();
+  chatSending = false;
+  $('chatSendBtn').disabled = false;
   if ('speechSynthesis' in window) window.speechSynthesis.cancel();
   speakingMsgIdx = -1;
   chatHistory = [chatHistory[0]];
@@ -2020,12 +2842,26 @@ function askQuick(q) {
 
 async function sendChat(e) {
   e.preventDefault();
+  if (chatSending) return;
   const input = $('chatInput');
-  const msg = input.value.trim();
+  const imageData = chatImageData;
+  const attachmentName = chatImageName;
+  const userText = input.value.trim();
+  const msg = userText || (imageData ? 'Please inspect the attached image or PDF and explain what can be safely identified. Reply in my selected app language.' : '');
   if (!msg) return;
+  chatImageData = null;
+  chatImageName = '';
+  renderChatImagePreview();
+  const priorHistory = chatHistory.filter(m => !m.pending).slice(-8).map(m => ({ role: m.role, text: m.text }));
+  chatSending = true;
+  const requestId = ++chatRequestSequence;
+  const controller = new AbortController();
+  activeChatController = controller;
+  const timeoutId = setTimeout(() => controller.abort(), 45000);
+  $('chatSendBtn').disabled = true;
   input.value = '';
-  chatHistory.push({ role: 'user', text: msg });
-  chatHistory.push({ role: 'assistant', text: 'د / فهمان بيكتبلك الإجابة...', pending: true });
+  chatHistory.push({ role: 'user', text: userText || (imageData ? `📎 ${attachmentName || 'ملف مرفق'}` : msg), imageData, attachmentName });
+  chatHistory.push({ role: 'assistant', text: (CHAT_UI[appLanguage] || CHAT_UI.ar)[14], pending: true });
   renderChat();
   $('assistant').scrollTop = $('assistant').scrollHeight;
 
@@ -2035,22 +2871,143 @@ async function sendChat(e) {
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({
         message: msg,
-        history: chatHistory.slice(0, -1),
+        language: appLanguage,
+        history: priorHistory,
         currentDrug: chatDrugContext || currentDrug,
-        lastPrescription
-      })
+        lastPrescription,
+        imageBase64: imageData
+      }),
+      signal: controller.signal
     });
-    chatHistory[chatHistory.length - 1] = { role: 'assistant', text: data.reply || 'تعذر الحصول على رد.' };
+    if (requestId === chatRequestSequence) chatHistory[chatHistory.length - 1] = { role: 'assistant', text: data.reply || 'تعذر الحصول على رد.' };
   } catch (err) {
-    chatHistory[chatHistory.length - 1] = { role: 'assistant', text: 'تعذر الوصول للخادم (`python server.py`). شغّل الخادم ثم اسأل د / فهمان مرة أخرى.' };
+    if (requestId === chatRequestSequence) {
+      const messages = {
+        'ar-EG':'مقدرتش أوصل للسيرفر. اتأكد إنه شغال وحاول تاني.', ar:'تعذر الاتصال بالخادم. تأكد من تشغيله ثم حاول مجددًا.',
+        en:'I could not reach the server. Check that it is running, then try again.', es:'No pude conectar con el servidor. Comprueba que esté activo e inténtalo de nuevo.',
+        de:'Der Server ist nicht erreichbar. Prüfe, ob er läuft, und versuche es erneut.', fr:'Le serveur est inaccessible. Vérifiez qu’il fonctionne puis réessayez.',
+        it:'Impossibile raggiungere il server. Verifica che sia attivo e riprova.', pt:'Não foi possível acessar o servidor. Verifique se está ativo e tente novamente.',
+        zh:'无法连接服务器。请确认服务器正在运行，然后重试。', ja:'サーバーに接続できません。サーバーが起動しているか確認して、もう一度お試しください。',
+        ko:'서버에 연결할 수 없습니다. 서버가 실행 중인지 확인한 후 다시 시도하세요.', tr:'Sunucuya ulaşılamadı. Çalıştığını kontrol edip tekrar deneyin.',
+        ru:'Не удалось подключиться к серверу. Проверьте, что он запущен, и повторите попытку.', hi:'सर्वर से संपर्क नहीं हो सका। जाँचें कि वह चालू है, फिर दोबारा कोशिश करें।',
+        ur:'سرور سے رابطہ نہیں ہو سکا۔ سرور چلنے کی تصدیق کرکے دوبارہ کوشش کریں۔'
+      };
+      chatHistory[chatHistory.length - 1] = { role: 'assistant', text: messages[appLanguage] || messages.ar };
+    }
+  } finally {
+    clearTimeout(timeoutId);
+    if (requestId === chatRequestSequence) {
+      chatSending = false;
+      activeChatController = null;
+      $('chatSendBtn').disabled = false;
+    }
   }
-  renderChat();
-  $('assistant').scrollTop = $('assistant').scrollHeight;
+  if (requestId === chatRequestSequence) {
+    renderChat();
+    $('assistant').scrollTop = $('assistant').scrollHeight;
+  }
+}
+
+function renderChatImagePreview() {
+  const box = $('chatImagePreview');
+  if (!box) return;
+  if (!chatImageData) { box.classList.add('hidden'); box.innerHTML = ''; return; }
+  box.classList.remove('hidden');
+  const isImage = chatImageData.startsWith('data:image/');
+  const preview = isImage
+    ? `<img src="${chatImageData}" alt="معاينة الصورة" class="w-12 h-12 rounded-xl object-cover">`
+    : `<span class="w-12 h-12 rounded-xl bg-white text-red-600 flex items-center justify-center"><i data-lucide="file-text" class="w-6 h-6"></i></span>`;
+  box.innerHTML = `${preview}<span class="flex-1 min-w-0 truncate text-xs font-bold text-sky-800">${escapeHtml(chatImageName || (isImage ? 'صورة مرفقة' : 'ملف PDF مرفق'))}</span><button type="button" onclick="removeChatImage()" class="p-2 text-red-600" aria-label="حذف المرفق"><i data-lucide="x" class="w-4 h-4"></i></button>`;
+  L(); scheduleUiTranslation();
+}
+
+function removeChatImage() {
+  chatImageData = null; chatImageName = '';
+  if ($('chatImageInput')) $('chatImageInput').value = '';
+  renderChatImagePreview();
+}
+
+function handleChatImageSelect(input) {
+  const file = input.files?.[0];
+  if (!file) return;
+  const isImage = file.type.startsWith('image/');
+  const isPdf = file.type === 'application/pdf' || file.name.toLowerCase().endsWith('.pdf');
+  if (!isImage && !isPdf) { toast('اختار صورة أو ملف PDF من فضلك.'); input.value = ''; return; }
+  if (file.size > 8 * 1024 * 1024) { toast('الملف كبير. اختار صورة أو PDF أقل من 8 ميجابايت.'); input.value = ''; return; }
+  const reader = new FileReader();
+  reader.onerror = () => toast('تعذر قراءة الملف. جرّب ملف تاني.');
+  reader.onload = () => {
+    if (isPdf) {
+      chatImageData = String(reader.result || '');
+      chatImageName = file.name;
+      renderChatImagePreview();
+      return;
+    }
+    const image = new Image();
+    image.onerror = () => toast('صيغة الصورة مش مدعومة. جرّب صورة JPG أو PNG.');
+    image.onload = () => {
+      const scale = Math.min(1, 1600 / Math.max(image.width, image.height));
+      const canvas = document.createElement('canvas');
+      canvas.width = Math.max(1, Math.round(image.width * scale));
+      canvas.height = Math.max(1, Math.round(image.height * scale));
+      canvas.getContext('2d').drawImage(image, 0, 0, canvas.width, canvas.height);
+      chatImageData = canvas.toDataURL('image/jpeg', 0.82);
+      chatImageName = file.name;
+      renderChatImagePreview();
+    };
+    image.src = reader.result;
+  };
+  reader.readAsDataURL(file);
 }
 
 /* ================= الصيدليات ومعامل التحاليل القريبة (GPS + Google Maps) ================= */
+function renderPlacesMap(lat, lng, items, placeType, source) {
+  const wrap = $('placeMapWrap');
+  const mapNode = $('placeMap');
+  wrap.classList.remove('hidden');
+  const leaflet = window.L;
+  if (!leaflet || typeof leaflet.map !== 'function') {
+    mapNode.classList.add('place-map-fallback');
+    mapNode.innerHTML = `<div class="h-full flex flex-col items-center justify-center gap-2 p-4 text-center text-sm text-slate-600"><b>الخريطة التفاعلية غير متاحة حالياً</b><a class="text-sky-700 font-bold underline" href="https://www.google.com/maps/search/${placeType === 'lab' ? 'medical+lab' : 'pharmacy'}/@${lat},${lng},15z" target="_blank" rel="noopener noreferrer">افتح الأماكن حولك على Google Maps</a></div>`;
+    $('placeMapNote').textContent = 'تأكد من اتصال الإنترنت لعرض الخريطة داخل التطبيق.';
+    return;
+  }
+  mapNode.classList.remove('place-map-fallback');
+  if (!placeLeafletMap) {
+    placeLeafletMap = leaflet.map(mapNode, { scrollWheelZoom: false }).setView([lat, lng], 14);
+    leaflet.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+      maxZoom: 19,
+      attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'
+    }).addTo(placeLeafletMap);
+    placeLeafletLayer = leaflet.layerGroup().addTo(placeLeafletMap);
+  } else {
+    placeLeafletMap.invalidateSize();
+    placeLeafletMap.setView([lat, lng], 14);
+    placeLeafletLayer.clearLayers();
+  }
+
+  leaflet.circleMarker([lat, lng], {
+    radius: 9, color: '#fff', weight: 3, fillColor: '#2563eb', fillOpacity: 1
+  }).bindPopup('<b>موقعك الحالي</b>').addTo(placeLeafletLayer);
+
+  const validPlaces = source === 'osm' ? (items || []).filter(p => Number.isFinite(Number(p.lat)) && Number.isFinite(Number(p.lng))) : [];
+  validPlaces.forEach(p => {
+    const label = placeType === 'lab' ? 'معمل تحاليل' : 'صيدلية';
+    const popup = `<b>${escapeHtml(p.name || label)}</b><br><small>${escapeHtml(p.distance_text || '')}</small><br><a href="${escapeHtml(localizedMapsUrl(p.maps_url || '#'))}" target="_blank" rel="noopener noreferrer">فتح الاتجاهات</a>`;
+    leaflet.marker([Number(p.lat), Number(p.lng)]).bindPopup(popup).addTo(placeLeafletLayer);
+  });
+  if (validPlaces.length) {
+    const points = [[lat, lng], ...validPlaces.map(p => [Number(p.lat), Number(p.lng)])];
+    placeLeafletMap.fitBounds(points, { padding: [28, 28], maxZoom: 15 });
+    $('placeMapNote').textContent = `الخريطة تعرض موقعك و${validPlaces.length} ${placeType === 'lab' ? 'معامل قريبة' : 'صيدليات قريبة'}. اضغط على العلامة لفتح الاتجاهات.`;
+  } else {
+    $('placeMapNote').textContent = 'الموقع محدد، لكن البحث لم يرجع إحداثيات دقيقة للأماكن. افتح بطاقة المكان لعرضه في الخرائط.';
+  }
+}
+
 function setPlaceMode(mode) {
   currentPlaceMode = mode;
+  $('placeMapWrap')?.classList.add('hidden');
   $('placeTabPharm').className = `btn-press py-2.5 rounded-xl flex items-center justify-center gap-1.5 ${mode === 'pharmacy' ? 'bg-sky-600 text-white' : 'text-slate-600'}`;
   $('placeTabLab').className = `btn-press py-2.5 rounded-xl flex items-center justify-center gap-1.5 ${mode === 'lab' ? 'bg-sky-600 text-white' : 'text-slate-600'}`;
   $('locateBtnText').textContent = mode === 'lab'
@@ -2069,6 +3026,14 @@ function renderDefaultPharmacyPrompt() {
   L();
 }
 
+function localizedMapsUrl(rawUrl) {
+  try {
+    const url = new URL(rawUrl, window.location.href);
+    url.searchParams.set('hl', appLanguage.split('-')[0]);
+    return url.href;
+  } catch { return rawUrl; }
+}
+
 function placeCardHtml(p, placeType = 'pharmacy', idx = 0) {
   const icon = placeType === 'lab' ? 'flask-conical' : 'cross';
   return `<div class="stagger-item bg-white rounded-2xl p-3.5 border border-sky-100 flex items-center gap-3 shadow-sm" style="--i:${idx}">
@@ -2079,8 +3044,8 @@ function placeCardHtml(p, placeType = 'pharmacy', idx = 0) {
       <span class="text-[11px] text-emerald-700 font-bold block mt-0.5">${escapeHtml(p.open_hours || '')}</span>
     </div>
     <div class="flex items-center gap-1.5 shrink-0">
-      ${p.phone ? `<a href="tel:${escapeHtml(p.phone)}" class="btn-press active:scale-95 w-10 h-10 rounded-xl bg-emerald-500 text-white flex items-center justify-center" aria-label="اتصال"><i data-lucide="phone" class="w-4 h-4"></i></a>` : ''}
-      <a href="${escapeHtml(p.maps_url)}" target="_blank" rel="noopener noreferrer" class="btn-press active:scale-95 px-3 h-10 rounded-xl bg-sky-600 text-white text-xs font-bold flex items-center gap-1">
+      ${p.phone ? `<a href="tel:${escapeHtml(p.phone)}" class="btn-press active:scale-95 min-w-[68px] h-10 px-2 rounded-xl bg-emerald-500 text-white flex items-center justify-center gap-1 text-[10px] font-bold whitespace-nowrap" aria-label="اتصال بالصيدلية" title="اتصال بالصيدلية"><i data-lucide="phone" class="w-4 h-4"></i><span>اتصال</span></a>` : ''}
+      <a href="${escapeHtml(localizedMapsUrl(p.maps_url))}" target="_blank" rel="noopener noreferrer" class="btn-press active:scale-95 px-3 h-10 rounded-xl bg-sky-600 text-white text-xs font-bold flex items-center gap-1">
         <i data-lucide="navigation" class="w-3.5 h-3.5"></i>المسار
       </a>
     </div>
@@ -2098,14 +3063,17 @@ function locateAndFindPlaces(placeType = 'pharmacy', openAsSheet = false) {
     async pos => {
       const { latitude: lat, longitude: lng } = pos.coords;
       let items = [];
+      let source = 'unknown';
       try {
         const data = await apiFetch('/api/places', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ lat, lng, type: placeType })
+          body: JSON.stringify({ lat, lng, type: placeType, language: appLanguage })
         });
         items = data.places || data.pharmacies || [];
+        source = data.source || 'unknown';
       } catch (e) {
+        source = 'maps-search';
         const q = isLab ? 'معمل+تحاليل' : 'pharmacy';
         items = [{
           name: isLab ? 'أقرب معامل التحاليل (خرائط جوجل)' : 'أقرب الصيدليات (خرائط جوجل)',
@@ -2122,6 +3090,7 @@ function locateAndFindPlaces(placeType = 'pharmacy', openAsSheet = false) {
         $('gpsStatus').innerHTML = `<i data-lucide="locate-fixed" class="w-4 h-4 shrink-0"></i><span>تم تحديد موقعك (${lat.toFixed(4)}, ${lng.toFixed(4)})</span>`;
         $('gpsStatus').classList.remove('hidden');
         $('pharmList').innerHTML = html;
+        renderPlacesMap(lat, lng, items, placeType, source);
       }
 
       if (openAsSheet) {
@@ -2129,7 +3098,7 @@ function locateAndFindPlaces(placeType = 'pharmacy', openAsSheet = false) {
           <div class="w-12 h-1.5 bg-slate-200 rounded-full mx-auto mb-4"></div>
           <div class="flex items-center justify-between mb-1">
             <b class="text-lg">${isLab ? 'أقرب معامل التحاليل لموقعك' : 'أقرب الصيدليات لموقعك'}</b>
-            <button onclick="closeSheet()" class="w-9 h-9 rounded-full bg-slate-100 flex items-center justify-center" aria-label="إغلاق"><i data-lucide="x" class="w-5 h-5"></i></button>
+            <button onclick="closeSheet()" class="min-w-[68px] h-9 px-2 rounded-full bg-slate-100 flex items-center justify-center gap-1 text-[10px] font-bold text-slate-700 whitespace-nowrap" aria-label="إغلاق" title="إغلاق"><i data-lucide="x" class="w-4 h-4"></i><span>إغلاق</span></button>
           </div>
           <p class="text-xs text-emerald-600 font-bold mb-4 flex items-center gap-1"><i data-lucide="locate-fixed" class="w-4 h-4"></i>اضغط "المسار" لفتح الاتجاهات في Google Maps</p>
           <div class="space-y-3">${html}</div>`;
@@ -2139,6 +3108,7 @@ function locateAndFindPlaces(placeType = 'pharmacy', openAsSheet = false) {
         $('gpsStatus').innerHTML = `<i data-lucide="locate-fixed" class="w-4 h-4 shrink-0"></i><span>تم تحديد موقعك (${lat.toFixed(4)}, ${lng.toFixed(4)})</span>`;
         $('gpsStatus').classList.remove('hidden');
         $('pharmList').innerHTML = html;
+        renderPlacesMap(lat, lng, items, placeType, source);
         show('pharmacy');
       }
       L();
@@ -2161,7 +3131,7 @@ function openAuthSheet() {
       <div class="w-12 h-1.5 bg-slate-200 rounded-full mx-auto mb-4"></div>
       <div class="flex items-center justify-between mb-4">
         <b class="text-lg">حسابي</b>
-        <button onclick="closeSheet()" class="w-9 h-9 rounded-full bg-slate-100 flex items-center justify-center"><i data-lucide="x" class="w-5 h-5"></i></button>
+        <button onclick="closeSheet()" class="min-w-[68px] h-9 px-2 rounded-full bg-slate-100 flex items-center justify-center gap-1 text-[10px] font-bold text-slate-700 whitespace-nowrap" aria-label="إغلاق" title="إغلاق"><i data-lucide="x" class="w-4 h-4"></i><span>إغلاق</span></button>
       </div>
       <div class="bg-sky-50 rounded-2xl p-4 mb-4 flex items-center gap-3">
         <span class="w-12 h-12 rounded-full bg-sky-600 text-white font-extrabold flex items-center justify-center text-lg">${escapeHtml((currentUser.name || 'U')[0].toUpperCase())}</span>
@@ -2179,8 +3149,8 @@ function openAuthSheet() {
   $('sheet').innerHTML = `
     <div class="w-12 h-1.5 bg-slate-200 rounded-full mx-auto mb-4"></div>
     <div class="flex items-center justify-between mb-2">
-      <b class="text-lg">تسجيل الدخول إلى Mid Scan</b>
-      <button onclick="closeSheet()" class="w-9 h-9 rounded-full bg-slate-100 flex items-center justify-center"><i data-lucide="x" class="w-5 h-5"></i></button>
+    <b class="text-lg">تسجيل الدخول إلى Med Scan</b>
+      <button onclick="closeSheet()" class="min-w-[68px] h-9 px-2 rounded-full bg-slate-100 flex items-center justify-center gap-1 text-[10px] font-bold text-slate-700 whitespace-nowrap" aria-label="إغلاق" title="إغلاق"><i data-lucide="x" class="w-4 h-4"></i><span>إغلاق</span></button>
     </div>
     <p class="text-xs text-slate-500 mb-4">احفظ سجل أدويتك وتنبيهات الجرعات للوصول إليها في أي وقت</p>
 
@@ -2272,28 +3242,66 @@ function closeSheet() {
   $('sheetbg').classList.remove('open');
 }
 
-/* تفعيل الإشعارات داخل المتصفح */
+function calculateNextDoseAt(reminder, fromTime) {
+  const [hours, minutes] = String(reminder.time || '08:00').split(':').map(Number);
+  const due = new Date(fromTime);
+  due.setHours(hours || 0, minutes || 0, 0, 0);
+  const repeatMs = Math.max(1, Number(reminder.everyHours) || 24) * 60 * 60 * 1000;
+  while (due.getTime() <= fromTime) due.setTime(due.getTime() + repeatMs);
+  return due.getTime();
+}
+
+function playDoseAlarm() {
+  try {
+    const AudioCtx = window.AudioContext || window.webkitAudioContext;
+    if (!AudioCtx) return;
+    const audio = new AudioCtx();
+    if (audio.state === 'suspended') audio.resume();
+    [0, 0.55, 1.1].forEach((delay, index) => {
+      const osc = audio.createOscillator();
+      const gain = audio.createGain();
+      osc.type = 'sine';
+      osc.frequency.value = index === 1 ? 880 : 660;
+      gain.gain.setValueAtTime(0.0001, audio.currentTime + delay);
+      gain.gain.exponentialRampToValueAtTime(0.22, audio.currentTime + delay + 0.04);
+      gain.gain.exponentialRampToValueAtTime(0.0001, audio.currentTime + delay + 0.35);
+      osc.connect(gain); gain.connect(audio.destination);
+      osc.start(audio.currentTime + delay); osc.stop(audio.currentTime + delay + 0.38);
+    });
+    setTimeout(() => audio.close().catch(() => {}), 2200);
+  } catch (e) { console.warn('Dose alarm sound unavailable', e); }
+}
+
+/* تنبيه الجرعات أثناء تشغيل التطبيق أو فتحه */
 setInterval(() => {
   if (!reminders.length) return;
-  const now = new Date();
-  const hhmm = `${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
-  const key = `notified_${hhmm}_${now.toDateString()}`;
-  if (sessionStorage.getItem(key)) return;
-  const due = reminders.filter(r => r.time === hhmm);
-  if (due.length) {
-    sessionStorage.setItem(key, '1');
-    due.forEach(r => {
-      toast(`موعد جرعة ${r.drug} الآن`);
+  const now = Date.now();
+  let changed = false;
+  reminders.forEach(reminder => {
+    if (!Number.isFinite(Number(reminder.nextAt))) {
+      reminder.nextAt = calculateNextDoseAt(reminder, now);
+      changed = true;
+    }
+    if (now >= Number(reminder.nextAt)) {
+      toast(`موعد جرعة ${reminder.drug} الآن`);
+      playDoseAlarm();
       if ('Notification' in window && Notification.permission === 'granted') {
-        new Notification('Mid Scan – تذكير الجرعة', { body: `حان موعد جرعة: ${r.drug}`, icon: 'new_logo.png' });
+        new Notification('Med Scan – تذكير الجرعة', { body: `حان موعد جرعة: ${reminder.drug}`, icon: 'new_logo.png' });
       }
-    });
-  }
-}, 20000);
+      const repeatMs = Math.max(1, Number(reminder.everyHours) || 24) * 60 * 60 * 1000;
+      do { reminder.nextAt = Number(reminder.nextAt) + repeatMs; } while (reminder.nextAt <= now);
+      changed = true;
+    }
+  });
+  if (changed) localStorage.setItem('midscan_reminders', JSON.stringify(reminders));
+}, 5000);
 
 drawNav('home');
+applyAppLanguage();
 initData();
 playSplash();
+if (!localStorage.getItem('medscan_language')) openLanguagePicker();
 </script>
 </body>
 </html>
+

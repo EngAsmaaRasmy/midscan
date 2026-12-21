@@ -26,7 +26,7 @@ MEDICINES_FILE = BASE_DIR / "medicines.json"
 SQLITE_DB_FILE = BASE_DIR / "eg_drugs.sqlite"
 ENV_FILE = BASE_DIR / ".env"
 
-PUBLIC_FILES = {"index.html", "medicines.json", "logo.png", "new_logo.png", "image_62b8922b.jpg", "logo.jpg", "doctor.jpg", "banner.jpg"}
+PUBLIC_FILES = {"index.html", "medicines.json", "logo.png", "new_logo.png", "image_62b8922b.jpg", "logo.jpg", "dr-fahman-avatar.svg"}
 
 _GEMINI_WORKING_ROUTE: tuple[str, str] | None = None
 
@@ -642,17 +642,33 @@ def _strip_data_url(image_b64: str, default_mime: str = "image/jpeg") -> tuple[s
     return image_b64, mime_type
 
 
+def _preferred_language(code: str) -> str:
+    """Resolve the UI language to a fixed prompt value (never trust arbitrary prompt text)."""
+    languages = {
+        "ar-EG": "Arabic (Egyptian dialect)", "ar": "Modern Standard Arabic",
+        "en": "English", "es": "Spanish", "de": "German", "fr": "French",
+        "it": "Italian", "pt": "Portuguese", "zh": "Simplified Chinese",
+        "ja": "Japanese", "ko": "Korean", "tr": "Turkish", "ru": "Russian",
+        "hi": "Hindi", "ur": "Urdu",
+    }
+    return languages.get(code, "Arabic (Egyptian dialect)")
+
+
 def analyze_drug_with_gemini(
     image_b64: str | None = None,
     mime_type: str = "image/jpeg",
     medicine_name: str = "",
     active_ingredient: str = "",
     barcode: str = "",
+    language: str = "ar-EG",
 ) -> dict[str, Any]:
     """Extract medicine box fields and generate structured Arabic safety summary."""
     today_str = datetime.now().strftime("%Y-%m-%d")
+    output_language = _preferred_language(language)
     prompt = f"""
 أنت صيدلي خبير ومختص قراءة بيانات عبوات الأدوية (OCR) في تطبيق Mid Scan في مصر. تاريخ اليوم هو {today_str}.
+اكتب الشروحات الطبية الموجهة للمستخدم باللغة التالية: {output_language}. أبقِ أسماء العلامات التجارية ورقم التشغيلة والباركود والتواريخ كما تظهر على العبوة، ولا تترجم أسماء العلامات التجارية. أبقِ مفاتيح JSON وقيم status التقنية كما هي.
+كل النصوص الظاهرة للمستخدم، بما فيها شارات الأمان، يجب أن تكون باللغة المحددة؛ أبقِ فقط المفاتيح التقنية وقيم l باللغة الإنجليزية كما هي.
 المطلوب بدقة إلزامية:
 1) إذا أُرفقت صورة علبة دواء أو شريط أو باركود، افحص كل زوايا وجوانب الصورة بدقة (بما في ذلك الخط المنقط أو المحفور أو المطبوع بالحبر الخفيف):
    - medicine_name: الاسم التجاري بالإنجليزية كما يظهر
@@ -664,11 +680,11 @@ def analyze_drug_with_gemini(
    - is_expired: true إذا كان التاريخ منتهياً مقارنة بـ {today_str}، وإلا false
    - barcode: رقم الباركود إن ظهر
 2) إذا لم تُرفق صورة، اعتمد على: الاسم "{medicine_name}"، المادة الفعالة "{active_ingredient}"، الباركود "{barcode}"، وضع في batch_number و expiry_date القيمة "غير متوفر في البحث النصي".
-3) قدّم ملخصاً طبياً عربياً مبسطاً يشمل:
+3) قدّم ملخصاً طبياً مبسطاً باللغة المحددة أعلاه يشمل:
    - benefits: 2-3 فوائد رئيسية
    - uses: 3 دواعي استعمال شائعة
    - side_effects: 3 آثار جانبية وتحذيرات
-   - dosage: {{"summary": "جرعة البالغين المعتادة بالعربية", "every_hours": 8, "suggested_time": "08:00"}}
+   - dosage: {{"summary": "جرعة البالغين المعتادة باللغة المحددة", "every_hours": 8, "suggested_time": "08:00"}}
    - pregnancy_safety: {{"l": "safe|caution|avoid", "badge": "آمن تحت إشراف طبي|يُستخدم بحذر شديد|ممنوع أثناء الحمل", "t": "حالة الحمل مع ذكر السبب باختصار"}}
    - breastfeeding_safety: {{"l": "safe|caution|avoid", "badge": "آمن للمرضع|بحذر|غير آمن للمرضع", "t": "هل يُفرز الدواء في لبن الأم وهل هو آمن للمرضع أم لا"}}
    - safety: مؤشرات الفئات التالية بدقة:
@@ -705,18 +721,20 @@ def analyze_drug_with_gemini(
     return call_gemini(parts, json_mode=True)
 
 
-def analyze_prescription_with_gemini(image_b64: str, mime_type: str = "image/jpeg") -> dict[str, Any]:
+def analyze_prescription_with_gemini(image_b64: str, mime_type: str = "image/jpeg", language: str = "ar-EG") -> dict[str, Any]:
     """Read handwritten/printed medical prescription via Gemini Vision."""
+    output_language = _preferred_language(language)
     prompt = """
 أنت صيدلي مصري خبير في قراءة الروشتات الطبية (خط الأطباء).
+اكتب الشروحات والجرعات والملاحظات الموجهة للمستخدم باللغة التالية: __OUTPUT_LANGUAGE__. حافظ على اسم الدواء التجاري كما هو مكتوب في الروشتة أو العبوة، ولا تخمّن ترجمة اسم الدواء. أبقِ مفاتيح JSON كما هي.
 اقرأ صورة الروشتة المرفقة بدقة واستخرج كل الأدوية المكتوبة فيها.
 لكل دواء في الروشتة استخرج:
 - raw_text: الاسم كما يبدو مكتوباً في الروشتة
 - medicine_name: الاسم التجاري الإنجليزي المتداول في مصر (مثال: Augmentin, Panadol Extra, Cataflam)
 - arabic_name: الاسم بالعربية
 - concentration: التركيز أو الشكل المطلوب (مثال: 1 جم، 500 مجم، شراب)
-- dosage_instruction: الجرعة وطريقة الاستعمال بالعربية المبسطة (مثال: قرص كل 12 ساعة بعد الأكل)
-- use_summary: شرح مبسط بالعربية لاستخدام هذا الدواء وفائدته
+- dosage_instruction: الجرعة وطريقة الاستعمال بلغة المستخدم المبسطة (مثال: قرص كل 12 ساعة بعد الأكل)
+- use_summary: شرح مبسط بلغة المستخدم لاستخدام هذا الدواء وفائدته
 
 أعد النتيجة JSON فقط بهذا الهيكل الدقيق:
 {
@@ -733,7 +751,7 @@ def analyze_prescription_with_gemini(image_b64: str, mime_type: str = "image/jpe
   "doctor_notes": "ملاحظات عامة من الروشتة إن وجدت أو نصيحة للمريض",
   "confidence_note": "ملاحظة حول وضوح الخط مع التأكيد على مراجعة الصيدلي قبل الصرف"
 }
-"""
+""".replace("__OUTPUT_LANGUAGE__", output_language)
     parts = [
         {"text": prompt},
         {"inlineData": {"mimeType": mime_type or "image/jpeg", "data": image_b64}},
@@ -746,6 +764,7 @@ def analyze_medical_image_with_gemini(
     mime_type: str = "image/jpeg",
     scan_type: str = "auto",
     notes: str = "",
+    language: str = "ar-EG",
 ) -> dict[str, Any]:
     """Analyze lab test report or bone X-Ray image via Gemini Vision."""
     hint = {
@@ -753,8 +772,10 @@ def analyze_medical_image_with_gemini(
         "xray": "أشعة عظام (Bone X-Ray)",
     }.get(scan_type, "تحليل معملي أو أشعة عظام (حدد النوع تلقائياً من الصورة)")
 
+    output_language = _preferred_language(language)
     prompt = f"""
 أنت طبيب ومساعد تشخيصي توعوي في تطبيق Mid Scan.
+اكتب العنوان والشرح والتوصيات باللغة التالية: {output_language}. أبقِ أسماء التحاليل والوحدات والأرقام الطبية كما في التقرير، وأبقِ قيم status التقنية كما هي.
 نوع الفحص المطلوب تحليله: {hint}.
 ملاحظات المريض: {notes or "لا توجد"}.
 
@@ -767,12 +788,12 @@ def analyze_medical_image_with_gemini(
      * value: القيمة المقروءة مع الوحدة
      * normal_range: المعدل الطبيعي المرجعي
      * status: "normal" أو "high" أو "low" أو "borderline"
-     * explanation: شرح مبسط بالعربية لمعنى هذه النتيجة
+     * explanation: شرح مبسط بلغة المستخدم لمعنى هذه النتيجة
 3) إذا كانت الصورة **أشعة عظام (X-Ray)**:
    - حدد المنطقة الظاهرة في الأشعة (title، مثال: أشعة على مفصل الركبة / اليد).
    - اذكر الملاحظات البصرية الظاهرة بدقة وأمانة علمية داخل values (مثلاً: انتظام العظام، المسافة المفصلية، الاشتباه في شرخ أو كسر أو وضوح الفيلم) مع status ("normal" أو "borderline" أو "high" إذا استدعى فحصاً عاجلاً).
    - إذا كانت الصورة غير واضحة طبياً، اذكر ذلك بصراحة واطلب استشارة طبيب العظام ومراجعة تقرير الأشعة المعتمد.
-4) اكتب summary (ملخص عربي مبسط وواضح للمريض) وrecommendations (خطوات ونصائح متابعة).
+4) اكتب summary (ملخص مبسط وواضح بلغة المستخدم) وrecommendations (خطوات ونصائح متابعة باللغة نفسها).
 
 أعد النتيجة JSON فقط بهذا الهيكل:
 {{
@@ -821,7 +842,7 @@ def reverse_geocode_area(lat: float, lng: float) -> str:
         return ""
 
 
-def fetch_nearby_places(lat: float, lng: float, place_type: str = "pharmacy") -> tuple[list[dict[str, Any]], str]:
+def fetch_nearby_places(lat: float, lng: float, place_type: str = "pharmacy", language: str = "ar-EG") -> tuple[list[dict[str, Any]], str]:
     """Query OpenStreetMap Overpass API for top 5 nearest pharmacies or diagnostic labs."""
     is_lab = place_type == "lab"
     if is_lab:
@@ -865,7 +886,9 @@ def fetch_nearby_places(lat: float, lng: float, place_type: str = "pharmacy") ->
             if p_lat is None or p_lng is None:
                 continue
             dist_km = haversine_km(lat, lng, float(p_lat), float(p_lng))
-            name = tags.get("name:ar") or tags.get("name") or default_name
+            locale = re.sub(r"[^a-z]", "", str(language).split("-")[0].lower())[:3]
+            localized_name = tags.get(f"name:{locale}") if locale and locale not in ("ar", "ur") else None
+            name = localized_name or tags.get("name") or tags.get("name:ar") or default_name
             dedupe = f"{name}|{round(float(p_lat), 4)}|{round(float(p_lng), 4)}"
             if dedupe in seen:
                 continue
@@ -1052,6 +1075,8 @@ class MidScanHandler(BaseHTTPRequestHandler):
                 self.handle_analyze_medical(body)
             elif path == "/api/chat":
                 self.handle_chat(body)
+            elif path == "/api/translate-ui":
+                self.handle_translate_ui(body)
             elif path == "/api/pharmacies":
                 self.handle_places(body, forced_type="pharmacy")
             elif path == "/api/labs":
@@ -1092,6 +1117,7 @@ class MidScanHandler(BaseHTTPRequestHandler):
                     medicine_name=query_name,
                     active_ingredient=active_ing,
                     barcode=barcode,
+                    language=_clean_str(body.get("language"), "ar-EG"),
                 )
                 if not isinstance(ai_data, dict):
                     ai_data = {}
@@ -1233,7 +1259,7 @@ class MidScanHandler(BaseHTTPRequestHandler):
         ai_error = ""
         if get_gemini_key():
             try:
-                ai_data = analyze_prescription_with_gemini(image_b64, mime_type)
+                ai_data = analyze_prescription_with_gemini(image_b64, mime_type, _clean_str(body.get("language"), "ar-EG"))
             except Exception as exc:
                 ai_error = str(exc)
                 log_server_error("handle_analyze_prescription", ai_error)
@@ -1291,7 +1317,7 @@ class MidScanHandler(BaseHTTPRequestHandler):
         ai_error = ""
         if get_gemini_key():
             try:
-                ai_data = analyze_medical_image_with_gemini(image_b64, mime_type, scan_type=scan_type, notes=notes)
+                ai_data = analyze_medical_image_with_gemini(image_b64, mime_type, scan_type=scan_type, notes=notes, language=_clean_str(body.get("language"), "ar-EG"))
             except Exception as exc:
                 ai_error = str(exc)
                 log_server_error("handle_analyze_medical", ai_error)
@@ -1320,10 +1346,15 @@ class MidScanHandler(BaseHTTPRequestHandler):
 
     def handle_chat(self, body: dict[str, Any]) -> None:
         message = _clean_str(body.get("message"))
+        language = _preferred_language(_clean_str(body.get("language"), "ar-EG"))
+        image_data, image_mime = _strip_data_url(_clean_str(body.get("imageBase64")), _clean_str(body.get("mimeType"), "image/jpeg"))
+        if len(image_data) > 12_000_000:
+            self.send_json(HTTPStatus.REQUEST_ENTITY_TOO_LARGE, {"error": "Image is too large"})
+            return
         history = body.get("history") or []
         context_drug = body.get("currentDrug")
         last_prescription = body.get("lastPrescription")
-        if not message:
+        if not message and not image_data:
             self.send_json(HTTPStatus.BAD_REQUEST, {"error": "الرسالة فارغة"})
             return
 
@@ -1337,57 +1368,84 @@ class MidScanHandler(BaseHTTPRequestHandler):
             )
             return
 
-        # Lookup matching Egyptian drugs mentioned in user message to ground Dr. Fahman in eg_drugs.sqlite
         db_hits = search_medicines(message, limit=5)
-        db_context_lines = []
-        for hit in db_hits:
-            db_context_lines.append(
-                f"- {hit.get('trade_name')} ({hit.get('arabic_name')}): المادة الفعالة [{hit.get('active_ingredient')}], "
-                f"السعر {hit.get('price')} ج.م, الشركة: {hit.get('company')}"
-            )
-
+        db_context_lines = [
+            f"- {hit.get('trade_name')} ({hit.get('arabic_name')}): المادة الفعالة [{hit.get('active_ingredient')}], "
+            f"السعر {hit.get('price')} ج.م, الشركة: {hit.get('company')}"
+            for hit in db_hits
+        ]
         sys_prompt = (
-            "أنت 'د / فهمان'، المساعد الطبي والصيدلي الذكي في تطبيق Mid Scan في مصر. "
-            "تحدث باللهجة المصرية المبسطة والودودة والمحترمة، وقدّم معلومات دقيقة ومنظمة في نقاط قصيرة. "
-            "لا تشخّص الأمراض بشكل قاطع ولا تصف أدوية بديلة من تلقاء نفسك دون توجيه لمراجعة الطبيب أو الصيدلي. "
-            "اختم نصيحتك دائماً بتذكير لطيف بأهمية استشارة الطبيب أو الصيدلي قبل تعديل أي جرعة أو دواء."
+            "أنت 'د / فهمان'، المساعد الطبي والصيدلي الذكي في تطبيق Med Scan في مصر. "
+            f"أجب دائماً بلغة المستخدم المختارة: {language}. إذا كانت العربية المصرية، استخدم اللهجة المصرية؛ وإلا استخدم اللغة المختارة فقط. "
+            "افهم السؤال حتى لو كُتب بالعربية، لكن اكتب الرد بلغة الاختيار. حافظ على أسماء العلامات التجارية والأرقام والوحدات والجرعات. "
+            "قدّم معلومات دقيقة ومختصرة، ولا تشخّص أو توصي بتغيير دواء أو جرعة. اختم بالتنبيه إلى مراجعة الطبيب أو الصيدلي. "
+            "إذا أُرفقت صورة أو ملف PDF، افحص ما يظهر فيه فقط واذكر حدود وضوحه. لا تشخّص مرضاً من صورة ولا تحدد جرعة من نفسك؛ اطلب مراجعة الطبيب أو الصيدلي عند الحاجة."
         )
         if isinstance(context_drug, dict) and context_drug.get("name"):
-            concs = ", ".join(c.get("label", "") for c in (context_drug.get("concentrations") or [])[:5])
-            sys_prompt += (
-                f"\n[سياق آخر دواء فحصه المستخدم]: الاسم: {context_drug.get('name')} "
-                f"| المادة الفعالة: {context_drug.get('active', '')} "
-                f"| السعر: {context_drug.get('price', 'غير متوفر')} ج.م "
-                f"| الحالة: {'مرخص في مصر' if context_drug.get('licensed') else 'غير مسجل'}"
-                + (f" | التركيزات المتوفرة: {concs}" if concs else "")
-            )
-        if isinstance(last_prescription, dict) and isinstance(last_prescription.get("medicines"), list) and last_prescription["medicines"]:
-            rx_names = ", ".join(
-                f"{m.get('medicine_name', '')} ({m.get('concentration', '')})"
-                for m in last_prescription["medicines"][:6]
-            )
-            sys_prompt += f"\n[سياق آخر روشتة فحصها المستخدم]: {rx_names}."
+            sys_prompt += f"\nسياق الدواء: {context_drug.get('name')}؛ المادة الفعالة: {context_drug.get('active', '')}."
+        if isinstance(last_prescription, dict) and isinstance(last_prescription.get("medicines"), list):
+            names = ", ".join(str(m.get("medicine_name", "")) for m in last_prescription["medicines"][:6])
+            if names:
+                sys_prompt += f"\nسياق الروشتة: {names}."
         if db_context_lines:
-            sys_prompt += "\n[بيانات مطابقة من قاعدة بيانات الأدوية المصرية]:\n" + "\n".join(db_context_lines)
+            sys_prompt += "\nبيانات قاعدة الأدوية للمساعدة في الإجابة:\n" + "\n".join(db_context_lines)
 
         convo_text = ""
         for item in history[-6:]:
             role = "المريض" if item.get("role") == "user" else "د / فهمان"
             convo_text += f"{role}: {item.get('text', '')}\n"
-        convo_text += f"المريض: {message}"
-
+        convo_text += f"المريض: {message or 'يرجى وصف ما يمكن التعرف عليه بأمان في الصورة المرفقة.'}"
         try:
-            res = call_gemini([{"text": convo_text}], system_instruction=sys_prompt, json_mode=False)
-            self.send_json(HTTPStatus.OK, {"reply": res["text"], "ai_status": "ok"})
+            parts: list[dict[str, Any]] = [{"text": convo_text}]
+            if image_data:
+                parts.append({"inlineData": {"mimeType": image_mime or "image/jpeg", "data": image_data}})
+            res = call_gemini(parts, system_instruction=sys_prompt, json_mode=False)
+            reply = str(res.get("text") or "").strip()
+            # Always run a final language pass for non-Arabic selections. Gemini can
+            # otherwise answer in the language of the prompt/history (often Arabic).
+            if language not in ("Arabic (Egyptian dialect)", "Modern Standard Arabic"):
+                translated = call_gemini(
+                    [{"text": f"Rewrite/translate the following complete answer into {language}. The final answer MUST be entirely in {language}; do not leave Arabic sentences or explanations untranslated. Preserve medicine brand/generic names, numbers, doses, units, and medical warnings. Return only the final answer.\n\n{reply}"}],
+                    system_instruction=f"You are a strict medical translator. Output ONLY in {language}. Translate every sentence, even if the source is Arabic. Do not add commentary.",
+                    json_mode=False,
+                )
+                reply = str(translated.get("text") or "").strip() or reply
+            self.send_json(HTTPStatus.OK, {"reply": reply, "ai_status": "ok"})
         except Exception as exc:
             log_server_error("handle_chat", exc)
-            self.send_json(
-                HTTPStatus.OK,
-                {
-                    "reply": "معلش يا فندم، الشبكة مش مستقرة دلوقتي في الاتصال بالذكاء الاصطناعي. جرب تبعت سؤالك تاني بعد لحظة، ولو الحالة طارئة استشر أقرب صيدلي أو طبيب فوراً.",
-                    "ai_status": "error",
-                },
-            )
+            self.send_json(HTTPStatus.OK, {"reply": f"I couldn't get a response in {language}. Please try again.", "ai_status": "error"})
+
+    def handle_translate_ui(self, body: dict[str, Any]) -> None:
+        """Translate batches of visible app text while preserving its meaning and order."""
+        lang_code = _clean_str(body.get("language"), "ar-EG")
+        language = _preferred_language(lang_code)
+        texts = body.get("texts")
+        if not isinstance(texts, list) or len(texts) > 80:
+            self.send_json(HTTPStatus.BAD_REQUEST, {"error": "Invalid translation batch"})
+            return
+        clean_texts = [str(text)[:400] if isinstance(text, str) else "" for text in texts]
+        if language in ("Arabic (Egyptian dialect)", "Modern Standard Arabic"):
+            self.send_json(HTTPStatus.OK, {"translations": clean_texts})
+            return
+        if not get_gemini_key():
+            self.send_json(HTTPStatus.SERVICE_UNAVAILABLE, {"error": "Translation requires the configured AI service"})
+            return
+        prompt = (
+            f"Translate each numbered app string into {language}. Return JSON only as "
+            '{"translations":["..."]}, preserving the exact order and count. '
+            "Translate interface labels and medical explanations faithfully. Preserve medicine brand names, all numbers, doses, units, dates, identifiers, and warning meaning. "
+            "Do not add, omit, or answer anything; each output must correspond to the same input index.\n\n"
+            + json.dumps(clean_texts, ensure_ascii=False)
+        )
+        try:
+            result = call_gemini([{"text": prompt}], system_instruction=f"You are a careful UI and medical-text translator. Output only {language}.", json_mode=True)
+            translated = result.get("translations") if isinstance(result, dict) else None
+            if not isinstance(translated, list) or len(translated) != len(clean_texts):
+                raise ValueError("Translation returned an unexpected number of strings")
+            self.send_json(HTTPStatus.OK, {"translations": [str(text)[:600] for text in translated]})
+        except Exception as exc:
+            log_server_error("handle_translate_ui", exc)
+            self.send_json(HTTPStatus.SERVICE_UNAVAILABLE, {"error": "Could not translate this screen right now"})
 
     def handle_places(self, body: dict[str, Any], forced_type: str | None = None) -> None:
         try:
@@ -1399,7 +1457,8 @@ class MidScanHandler(BaseHTTPRequestHandler):
         place_type = forced_type or _clean_str(body.get("type"), "pharmacy")
         if place_type not in ("pharmacy", "lab"):
             place_type = "pharmacy"
-        items, source = fetch_nearby_places(lat, lng, place_type=place_type)
+        language = _clean_str(body.get("language"), "ar-EG")
+        items, source = fetch_nearby_places(lat, lng, place_type=place_type, language=language)
         area_name = reverse_geocode_area(lat, lng) if body.get("resolveArea") else ""
         self.send_json(
             HTTPStatus.OK,
