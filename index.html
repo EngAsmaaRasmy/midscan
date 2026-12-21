@@ -705,9 +705,7 @@ body:has(#app.dark) { background: linear-gradient(160deg, #060B19 0%, #0B132B 55
   <section id="assistant" class="screen">
     <div class="flex items-center justify-between mb-3">
       <div class="flex items-center gap-2.5">
-        <span class="w-10 h-10 rounded-2xl bg-gradient-to-br from-teal-500 to-sky-600 text-white flex items-center justify-center shadow">
-          <i data-lucide="stethoscope" class="w-5 h-5"></i>
-        </span>
+        <img src="doctor.jpg" alt="د / فهمان" class="w-11 h-11 rounded-full shadow object-cover bg-white">
         <div>
           <h2 class="text-xl font-extrabold leading-tight">د / فهمان</h2>
           <p class="text-[11px] text-slate-500">المساعد الصيدلي الذكي • باللهجة المصرية</p>
@@ -798,7 +796,7 @@ body:has(#app.dark) { background: linear-gradient(160deg, #060B19 0%, #0B132B 55
 
   <!-- ABOUT -->
   <section id="about" class="screen text-center">
-    <img src="image_62b8922b.jpg" onerror="this.onerror=null;this.src='logo.jpg'" alt="شعار Mid Scan" class="w-20 h-20 rounded-2xl shadow-sm object-cover mx-auto bg-white">
+    <img src="banner.jpg" onerror="this.onerror=null;this.src='image_62b8922b.jpg'" alt="شعار Mid Scan" class="w-full max-w-xs rounded-2xl shadow-sm object-cover mx-auto bg-white">
     <div class="brand mt-3" style="font-size:32px">Mid Scan</div>
     <p class="text-sky-700 font-bold text-sm" dir="ltr">Scan before swallow</p>
     <p class="text-xs text-slate-500 mt-2 max-w-xs mx-auto leading-6">منصة طبية ذكية متكاملة في مصر لفحص الأدوية، قراءة الروشتات، وشرح التحاليل والأشعة.</p>
@@ -1874,7 +1872,8 @@ function renderChat() {
       ${!isPending ? `<button type="button" onclick="speakReply(${idx})" class="btn-press active:scale-95 w-8 h-8 rounded-full border flex items-center justify-center shrink-0 ${isSpeaking ? 'bg-sky-600 text-white border-sky-600' : 'bg-white text-sky-700 border-slate-200 shadow-sm'}" aria-label="قراءة الرد صوتياً" title="${isSpeaking ? 'إيقاف القراءة' : 'استمع للرد'}">
         <i data-lucide="${isSpeaking ? 'volume-x' : 'volume-2'}" class="w-3.5 h-3.5"></i>
       </button>` : ''}
-      <div class="max-w-[82%] rounded-2xl px-4 py-3 text-sm leading-6 bg-white border border-slate-100 shadow-sm rounded-bl-sm">${formatChatText(m.text)}</div>
+      <div class="max-w-[78%] rounded-2xl px-4 py-3 text-sm leading-6 bg-white border border-slate-100 shadow-sm rounded-bl-sm">${formatChatText(m.text)}</div>
+      <img src="doctor.jpg" alt="" class="w-8 h-8 rounded-full object-cover shrink-0 shadow-sm">
     </div>`;
   }).join('');
   L();

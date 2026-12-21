@@ -1,0 +1,477 @@
+[
+  {
+    "id": "eg-001",
+    "trade_name": "Panadol Advance 500 mg",
+    "arabic_name": "بانادول أدفانس 500 مجم",
+    "active_ingredient": "Paracetamol 500 mg",
+    "form": "أقراص مغلفة",
+    "price": 62,
+    "currency": "ج.م",
+    "company": "جلاكسو سميث كلاين (GSK)",
+    "licensed": true,
+    "registration_no": "EDA-2019-10421",
+    "barcode": "6221034001122",
+    "keywords": "panadol paracetamol بنادول باراسيتامول صداع حرارة مسكن",
+    "safe": {
+      "preg": { "l": "safe", "t": "يُستخدم عادةً في الحمل بالجرعة الموصى بها بعد استشارة الطبيب" },
+      "kids": { "l": "caution", "t": "للأطفال فوق 6 سنوات أو حسب الوزن" },
+      "drive": { "l": "safe", "t": "لا يسبب النعاس عادةً" }
+    }
+  },
+  {
+    "id": "eg-002",
+    "trade_name": "Panadol Extra",
+    "arabic_name": "بانادول إكسترا",
+    "active_ingredient": "Paracetamol 500 mg + Caffeine 65 mg",
+    "form": "أقراص",
+    "price": 75,
+    "currency": "ج.م",
+    "company": "هاليون / GSK مصر",
+    "licensed": true,
+    "registration_no": "EDA-2020-21890",
+    "barcode": "6221034001139",
+    "keywords": "panadol extra caffeine بنادول اكسترا كافيين صداع",
+    "safe": {
+      "preg": { "l": "caution", "t": "يحتوي على الكافيين؛ يُفضل استشارة الطبيب أثناء الحمل" },
+      "kids": { "l": "avoid", "t": "غير مناسب للأطفال تحت 12 سنة" },
+      "drive": { "l": "safe", "t": "لا يسبب النعاس" }
+    }
+  },
+  {
+    "id": "eg-003",
+    "trade_name": "Cataflam 50 mg",
+    "arabic_name": "كتافلام 50 مجم",
+    "active_ingredient": "Diclofenac Potassium 50 mg",
+    "form": "أقراص مغلفة",
+    "price": 78,
+    "currency": "ج.م",
+    "company": "نوفارتس فارما مصر (Novartis)",
+    "licensed": true,
+    "registration_no": "EDA-2018-09214",
+    "barcode": "6223000214510",
+    "keywords": "cataflam diclofenac كتافلام ديكلوفيناك اسنان التهاب مسكن",
+    "safe": {
+      "preg": { "l": "avoid", "t": "يُتجنب خاصة في الثلث الأخير من الحمل" },
+      "kids": { "l": "avoid", "t": "غير مناسب للأطفال دون 14 سنة بصيغة 50 مجم" },
+      "drive": { "l": "caution", "t": "قد يسبب دواراً خفيفاً لدى البعض" }
+    }
+  },
+  {
+    "id": "eg-004",
+    "trade_name": "Brufen 400 mg",
+    "arabic_name": "بروفين 400 مجم",
+    "active_ingredient": "Ibuprofen 400 mg",
+    "form": "أقراص",
+    "price": 68,
+    "currency": "ج.م",
+    "company": "أبوت (Abbott Egypt)",
+    "licensed": true,
+    "registration_no": "EDA-2017-04512",
+    "barcode": "6222000451234",
+    "keywords": "brufen ibuprofen بروفين ايبوبروفين إيبوبروفين مسكن التهاب حرارة",
+    "safe": {
+      "preg": { "l": "avoid", "t": "يُتجنب خاصة في الثلث الأخير من الحمل" },
+      "kids": { "l": "caution", "t": "الجرعة للأطفال تحسب بالوزن (شراب)" },
+      "drive": { "l": "caution", "t": "قد يسبب دواراً أحياناً" }
+    }
+  },
+  {
+    "id": "eg-005",
+    "trade_name": "Augmentin 1g",
+    "arabic_name": "أوجمنتين 1 جم",
+    "active_ingredient": "Amoxicillin 875 mg + Clavulanic Acid 125 mg",
+    "form": "أقراص مغلفة",
+    "price": 135,
+    "currency": "ج.م",
+    "company": "جلاكسو سميث كلاين (GSK)",
+    "licensed": true,
+    "registration_no": "EDA-2019-33102",
+    "barcode": "6221034005519",
+    "keywords": "augmentin amoxicillin clavulanic اوجمنتين أموكسيسيلين مضاد حيوي",
+    "safe": {
+      "preg": { "l": "caution", "t": "يُستخدم فقط بوصفة وتقييم الطبيب" },
+      "kids": { "l": "caution", "t": "تتوفر تركيزات شراب مخصصة للأطفال حسب الوزن" },
+      "drive": { "l": "safe", "t": "لا يؤثر على القيادة غالباً" }
+    }
+  },
+  {
+    "id": "eg-006",
+    "trade_name": "Hibiotic 1g",
+    "arabic_name": "هايبيوتك 1 جم",
+    "active_ingredient": "Amoxicillin 875 mg + Clavulanic Acid 125 mg",
+    "form": "أقراص",
+    "price": 112,
+    "currency": "ج.م",
+    "company": "آمون للأدوية (Amoun)",
+    "licensed": true,
+    "registration_no": "EDA-2020-41205",
+    "barcode": "6221045007812",
+    "keywords": "hibiotic amoxicillin هايبيوتك مضاد حيوي اموكسيسيلين",
+    "safe": {
+      "preg": { "l": "caution", "t": "يُصرف بوصفة طبية فقط" },
+      "kids": { "l": "caution", "t": "يوجد شراب للأطفال بجرعة يحددها الطبيب" },
+      "drive": { "l": "safe", "t": "لا يسبب النعاس عادةً" }
+    }
+  },
+  {
+    "id": "eg-007",
+    "trade_name": "Congestal",
+    "arabic_name": "كونجستال",
+    "active_ingredient": "Paracetamol 650 mg + Chlorpheniramine 4 mg + Pseudoephedrine 60 mg",
+    "form": "أقراص",
+    "price": 46,
+    "currency": "ج.م",
+    "company": "سيجما للصناعات الدوائية (SIGMA)",
+    "licensed": true,
+    "registration_no": "EDA-2016-11904",
+    "barcode": "6223000511206",
+    "keywords": "congestal cold flu كونجستال برد انفلونزا زكام",
+    "safe": {
+      "preg": { "l": "avoid", "t": "يحتوي على سودوإيفيدرين؛ يُتجنب دون استشارة طبيب" },
+      "kids": { "l": "caution", "t": "يوجد شراب كونجستال للأطفال؛ الأقراص للبالغين" },
+      "drive": { "l": "avoid", "t": "يسبب النعاس؛ تجنب القيادة بعد تناوله" }
+    }
+  },
+  {
+    "id": "eg-008",
+    "trade_name": "Comtrex Maximum Strength",
+    "arabic_name": "كومتركس ماكسيمم",
+    "active_ingredient": "Paracetamol 500 mg + Pseudoephedrine 30 mg + Brompheniramine 2 mg",
+    "form": "أقراص",
+    "price": 54,
+    "currency": "ج.م",
+    "company": "جلاكسو سميث كلاين مصر",
+    "licensed": true,
+    "registration_no": "EDA-2018-18442",
+    "barcode": "6221034008817",
+    "keywords": "comtrex cold كومتركس برد رشح احتقان",
+    "safe": {
+      "preg": { "l": "avoid", "t": "لا يُنصح به في الحمل والرضاعة دون مراجعة الطبيب" },
+      "kids": { "l": "avoid", "t": "لا يُعطى للأطفال تحت 12 سنة" },
+      "drive": { "l": "avoid", "t": "قد يسبب النعاس والدوخة" }
+    }
+  },
+  {
+    "id": "eg-009",
+    "trade_name": "Antinal 200 mg",
+    "arabic_name": "أنتينال 200 مجم",
+    "active_ingredient": "Nifuroxazide 200 mg",
+    "form": "كبسولات",
+    "price": 42,
+    "currency": "ج.م",
+    "company": "آمون للأدوية (Amoun)",
+    "licensed": true,
+    "registration_no": "EDA-2015-03218",
+    "barcode": "6221045001209",
+    "keywords": "antinal nifuroxazide انتينال أنتينال مطهر معوي اسهال",
+    "safe": {
+      "preg": { "l": "caution", "t": "استشر الطبيب قبل الاستخدام في الحمل" },
+      "kids": { "l": "caution", "t": "يوجد شراب مخصص للأطفال" },
+      "drive": { "l": "safe", "t": "لا يسبب النعاس" }
+    }
+  },
+  {
+    "id": "eg-010",
+    "trade_name": "Controloc 40 mg",
+    "arabic_name": "كونترولوك 40 مجم",
+    "active_ingredient": "Pantoprazole 40 mg",
+    "form": "أقراص معوية",
+    "price": 148,
+    "currency": "ج.م",
+    "company": "تاكيدا (Takeda)",
+    "licensed": true,
+    "registration_no": "EDA-2019-27810",
+    "barcode": "6224001245601",
+    "keywords": "controloc pantoprazole كونترولوك معدة حموضة ارتجاع",
+    "safe": {
+      "preg": { "l": "caution", "t": "يُستخدم عند اللزوم باستشارة الطبيب" },
+      "kids": { "l": "avoid", "t": "لا يُستخدم للأطفال دون إشراف طبي" },
+      "drive": { "l": "safe", "t": "آمن للقيادة غالباً" }
+    }
+  },
+  {
+    "id": "eg-011",
+    "trade_name": "Nexium 40 mg",
+    "arabic_name": "نيكسيوم 40 مجم",
+    "active_ingredient": "Esomeprazole 40 mg",
+    "form": "أقراص",
+    "price": 195,
+    "currency": "ج.م",
+    "company": "أسترازينيكا (AstraZeneca)",
+    "licensed": true,
+    "registration_no": "EDA-2020-51903",
+    "barcode": "6224002311092",
+    "keywords": "nexium esomeprazole نيكسيوم حموضة قرحة معدة",
+    "safe": {
+      "preg": { "l": "caution", "t": "استشر الطبيب في الحمل والرضاعة" },
+      "kids": { "l": "caution", "t": "الجرعة للأطفال يحددها الطبيب" },
+      "drive": { "l": "safe", "t": "لا يؤثر عادةً على التركيز" }
+    }
+  },
+  {
+    "id": "eg-012",
+    "trade_name": "Glucophage 1000 mg",
+    "arabic_name": "جلوكوفاج 1000 مجم",
+    "active_ingredient": "Metformin HCl 1000 mg",
+    "form": "أقراص مغلفة",
+    "price": 76,
+    "currency": "ج.م",
+    "company": "ميرك (Merck) / مينا فارم",
+    "licensed": true,
+    "registration_no": "EDA-2017-14209",
+    "barcode": "6223001420911",
+    "keywords": "glucophage metformin جلوكوفاج ميتفورمين سكر",
+    "safe": {
+      "preg": { "l": "caution", "t": "تحت إشراف طبيب السكر والنساء" },
+      "kids": { "l": "caution", "t": "حسب تقييم طبيب الأطفال" },
+      "drive": { "l": "safe", "t": "نادراً ما يسبب هبوط سكر بمفرده" }
+    }
+  },
+  {
+    "id": "eg-013",
+    "trade_name": "Concor 5 mg",
+    "arabic_name": "كونكور 5 مجم",
+    "active_ingredient": "Bisoprolol Fumarate 5 mg",
+    "form": "أقراص مغلفة",
+    "price": 84,
+    "currency": "ج.م",
+    "company": "آمون / ميرك (Merck)",
+    "licensed": true,
+    "registration_no": "EDA-2016-08312",
+    "barcode": "6221045009120",
+    "keywords": "concor bisoprolol كونكور ضغط قلب",
+    "safe": {
+      "preg": { "l": "avoid", "t": "لا يُستخدم أو يُغيّر إلا بقرار الطبيب" },
+      "kids": { "l": "avoid", "t": "مخصص للبالغين إلا بوصفة متخصصة" },
+      "drive": { "l": "caution", "t": "قد يسبب دوخة أو إرهاق في بداية العلاج" }
+    }
+  },
+  {
+    "id": "eg-014",
+    "trade_name": "Telfast 180 mg",
+    "arabic_name": "تلفاست 180 مجم",
+    "active_ingredient": "Fexofenadine HCl 180 mg",
+    "form": "أقراص",
+    "price": 98,
+    "currency": "ج.م",
+    "company": "سانوفي مصر (Sanofi)",
+    "licensed": true,
+    "registration_no": "EDA-2018-19320",
+    "barcode": "6223000193205",
+    "keywords": "telfast fexofenadine تلفاست حساسية جيوب انفية",
+    "safe": {
+      "preg": { "l": "caution", "t": "استشر الطبيب قبل التناول أثناء الحمل" },
+      "kids": { "l": "avoid", "t": "تركيز 180 للبالغين والأطفال فوق 12 سنة" },
+      "drive": { "l": "safe", "t": "مضاد حساسية غير مسبب للنعاس غالباً" }
+    }
+  },
+  {
+    "id": "eg-015",
+    "trade_name": "Zyrtec 10 mg",
+    "arabic_name": "زيرتك 10 مجم",
+    "active_ingredient": "Cetirizine 10 mg",
+    "form": "أقراص",
+    "price": 66,
+    "currency": "ج.م",
+    "company": "جلاكسو سميث كلاين مصر",
+    "licensed": true,
+    "registration_no": "EDA-2017-10542",
+    "barcode": "6221034004123",
+    "keywords": "zyrtec cetirizine زيرتك حساسية هرش رشح",
+    "safe": {
+      "preg": { "l": "caution", "t": "يُستشار الطبيب قبل الاستخدام" },
+      "kids": { "l": "caution", "t": "تتوفر نقط وشراب للأطفال" },
+      "drive": { "l": "caution", "t": "قد يسبب نعاساً خفيفاً لدى البعض" }
+    }
+  },
+  {
+    "id": "eg-016",
+    "trade_name": "Flagyl 500 mg",
+    "arabic_name": "فلاجيل 500 مجم",
+    "active_ingredient": "Metronidazole 500 mg",
+    "form": "أقراص",
+    "price": 32,
+    "currency": "ج.م",
+    "company": "سانوفي مصر (Sanofi)",
+    "licensed": true,
+    "registration_no": "EDA-2015-02910",
+    "barcode": "6223000291009",
+    "keywords": "flagyl metronidazole فلاجيل مطهر معوي اميبا",
+    "safe": {
+      "preg": { "l": "avoid", "t": "يُتجنب خاصة في الثلث الأول إلا للضرورة الطبية" },
+      "kids": { "l": "caution", "t": "يتوفر شراب للأطفال بجرعة الطبيب" },
+      "drive": { "l": "caution", "t": "قد يسبب دوخة أو طعم معدني" }
+    }
+  },
+  {
+    "id": "eg-017",
+    "trade_name": "Voltaren 100 mg SR",
+    "arabic_name": "فولتارين 100 مجم ممتد المفعول",
+    "active_ingredient": "Diclofenac Sodium 100 mg",
+    "form": "أقراص ممتدة المفعول",
+    "price": 105,
+    "currency": "ج.م",
+    "company": "نوفارتس مصر (Novartis)",
+    "licensed": true,
+    "registration_no": "EDA-2018-07114",
+    "barcode": "6223000711408",
+    "keywords": "voltaren diclofenac فولتارين عظام مفاصل مسكن",
+    "safe": {
+      "preg": { "l": "avoid", "t": "يُتجنب في الحمل خاصة الأشهر الأخيرة" },
+      "kids": { "l": "avoid", "t": "غير مخصص للأطفال" },
+      "drive": { "l": "caution", "t": "قد يسبب دواراً لدى بعض المرضى" }
+    }
+  },
+  {
+    "id": "eg-018",
+    "trade_name": "Alphintern",
+    "arabic_name": "ألفينترن",
+    "active_ingredient": "Chymotrypsin + Trypsin",
+    "form": "أقراص معوية",
+    "price": 81,
+    "currency": "ج.م",
+    "company": "آمون للأدوية (Amoun)",
+    "licensed": true,
+    "registration_no": "EDA-2017-16002",
+    "barcode": "6221045003319",
+    "keywords": "alphintern الفينترن ألفينترن تورم التهاب",
+    "safe": {
+      "preg": { "l": "caution", "t": "استشر الطبيب قبل التناول" },
+      "kids": { "l": "avoid", "t": "يُؤخذ قبل الأكل بساعة وللبالغين غالباً" },
+      "drive": { "l": "safe", "t": "لا يسبب النعاس" }
+    }
+  },
+  {
+    "id": "eg-019",
+    "trade_name": "Oplex-N",
+    "arabic_name": "أوبلكس-إن شراب",
+    "active_ingredient": "Oxomemazine + Guaifenesin + Paracetamol",
+    "form": "شراب للسعال",
+    "price": 38,
+    "currency": "ج.م",
+    "company": "آمون للأدوية (Amoun)",
+    "licensed": true,
+    "registration_no": "EDA-2016-09102",
+    "barcode": "6221045006112",
+    "keywords": "oplex اوبلكس أوبلكس كحة سعال",
+    "safe": {
+      "preg": { "l": "avoid", "t": "يُتجنب في الحمل والرضاعة" },
+      "kids": { "l": "caution", "t": "لا يُعطى للرضع دون سنتين؛ راجع الطبيب" },
+      "drive": { "l": "avoid", "t": "يسبب النعاس؛ لا تقد السيارة بعده" }
+    }
+  },
+  {
+    "id": "eg-020",
+    "trade_name": "Ciprofar 500 mg",
+    "arabic_name": "سيبروفار 500 مجم",
+    "active_ingredient": "Ciprofloxacin 500 mg",
+    "form": "أقراص",
+    "price": 58,
+    "currency": "ج.م",
+    "company": "فاركو للأدوية (Pharco)",
+    "licensed": true,
+    "registration_no": "EDA-2018-22190",
+    "barcode": "6221055002218",
+    "keywords": "ciprofar ciprofloxacin سيبروفار مضاد حيوي مسالك",
+    "safe": {
+      "preg": { "l": "avoid", "t": "ممنوع غالباً أثناء الحمل والرضاعة" },
+      "kids": { "l": "avoid", "t": "لا يُنصح به للأطفال والمراهقين إلا في حالات خاصة" },
+      "drive": { "l": "caution", "t": "قد يسبب دوخة أحياناً" }
+    }
+  },
+  {
+    "id": "eg-021",
+    "trade_name": "Ventolin Evohaler 100 mcg",
+    "arabic_name": "فنتولين بخاخ 100 ميكروجرام",
+    "active_ingredient": "Salbutamol 100 mcg/puff",
+    "form": "بخاخ استنشاق",
+    "price": 95,
+    "currency": "ج.م",
+    "company": "جلاكسو سميث كلاين (GSK)",
+    "licensed": true,
+    "registration_no": "EDA-2019-40012",
+    "barcode": "6221034009913",
+    "keywords": "ventolin salbutamol فنتولين بخاخ ربو حساسية صدر",
+    "safe": {
+      "preg": { "l": "caution", "t": "يُستخدم تحت متابعة الطبيب لمرضى الربو" },
+      "kids": { "l": "caution", "t": "يُستخدم بقمع استنشاق حسب إرشاد الطبيب" },
+      "drive": { "l": "safe", "t": "لا يسبب النعاس" }
+    }
+  },
+  {
+    "id": "eg-022",
+    "trade_name": "Aspirin Protect 100 mg",
+    "arabic_name": "أسبرين بروتكت 100 مجم",
+    "active_ingredient": "Acetylsalicylic Acid 100 mg",
+    "form": "أقراص معوية",
+    "price": 52,
+    "currency": "ج.م",
+    "company": "باير (Bayer Egypt)",
+    "licensed": true,
+    "registration_no": "EDA-2016-13340",
+    "barcode": "6224003100112",
+    "keywords": "aspirin protect اسبرين أسبرين سيولة قلب",
+    "safe": {
+      "preg": { "l": "caution", "t": "يُؤخذ فقط بجرعة ومتابعة طبيب النساء" },
+      "kids": { "l": "avoid", "t": "ممنوع للأطفال دون 16 سنة إلا لحالات نادرة" },
+      "drive": { "l": "safe", "t": "لا يسبب النعاس" }
+    }
+  },
+  {
+    "id": "eg-023",
+    "trade_name": "Maalox Plus",
+    "arabic_name": "مالوكس بلس",
+    "active_ingredient": "Aluminium Hydroxide + Magnesium Hydroxide + Simethicone",
+    "form": "أكياس / معلق فموي",
+    "price": 72,
+    "currency": "ج.م",
+    "company": "سانوفي مصر (Sanofi)",
+    "licensed": true,
+    "registration_no": "EDA-2018-26711",
+    "barcode": "6223000267110",
+    "keywords": "maalox مالوكس حموضة انتفاخ حرقان",
+    "safe": {
+      "preg": { "l": "caution", "t": "يُستخدم عند اللزوم بعد استشارة الطبيب" },
+      "kids": { "l": "avoid", "t": "غير مخصص للأطفال الصغار" },
+      "drive": { "l": "safe", "t": "لا يؤثر على القيادة" }
+    }
+  },
+  {
+    "id": "eg-024",
+    "trade_name": "Milga Advance",
+    "arabic_name": "ميلجا أدفانس",
+    "active_ingredient": "Benfotiamine (B1) + Pyridoxine (B6) + Cyanocobalamin (B12)",
+    "form": "أقراص مغلفة",
+    "price": 96,
+    "currency": "ج.م",
+    "company": "إيفا فارما (EVA Pharma)",
+    "licensed": true,
+    "registration_no": "EDA-2021-55210",
+    "barcode": "6222014005521",
+    "keywords": "milga ميلجا فيتامين اعصاب ب12",
+    "safe": {
+      "preg": { "l": "caution", "t": "يُراجع الطبيب لتحديد الحاجة والجرعة" },
+      "kids": { "l": "avoid", "t": "مخصص للبالغين" },
+      "drive": { "l": "safe", "t": "لا يسبب النعاس" }
+    }
+  },
+  {
+    "id": "eg-025",
+    "trade_name": "Zithromax 500 mg",
+    "arabic_name": "زيثروماكس 500 مجم",
+    "active_ingredient": "Azithromycin 500 mg",
+    "form": "أقراص مغلفة",
+    "price": 128,
+    "currency": "ج.م",
+    "company": "فايزر مصر (Pfizer)",
+    "licensed": true,
+    "registration_no": "EDA-2019-30118",
+    "barcode": "6224004301181",
+    "keywords": "zithromax azithromycin زيثروماكس ازيثرومايسين مضاد حيوي",
+    "safe": {
+      "preg": { "l": "caution", "t": "يُصرف بوصفة طبية فقط" },
+      "kids": { "l": "caution", "t": "يوجد شراب للأطفال حسب الوزن" },
+      "drive": { "l": "safe", "t": "لا يسبب النعاس غالباً" }
+    }
+  }
+]

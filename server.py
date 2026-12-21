@@ -26,7 +26,7 @@ MEDICINES_FILE = BASE_DIR / "medicines.json"
 SQLITE_DB_FILE = BASE_DIR / "eg_drugs.sqlite"
 ENV_FILE = BASE_DIR / ".env"
 
-PUBLIC_FILES = {"index.html", "medicines.json", "logo.png", "new_logo.png", "image_62b8922b.jpg", "logo.jpg"}
+PUBLIC_FILES = {"index.html", "medicines.json", "logo.png", "new_logo.png", "image_62b8922b.jpg", "logo.jpg", "doctor.jpg", "banner.jpg"}
 
 _GEMINI_WORKING_ROUTE: tuple[str, str] | None = None
 
